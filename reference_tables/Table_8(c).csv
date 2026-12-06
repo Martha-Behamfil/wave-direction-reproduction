@@ -1,0 +1,5 @@
+Reference,Complete pipeline,Reference circular MAE,Paired difference [95% CI],Holm p (7/14/28 days)
+Full linear model,4.438,4.676,"−0.238 [−0.259, −0.217]",2e-05/2e-05/2e-05
+Wave history only + residual trees,4.438,4.791,"−0.353 [−0.387, −0.320]",2e-05/2e-05/2e-05
+Without M0-relative inputs + residual trees,4.438,4.444,"−0.006 [−0.017, 0.006]",0.302/0.372/0.460
+Without neighbourhood features + residual trees,4.438,4.884,"−0.446 [−0.494, −0.401]",2e-05/2e-05/2e-05

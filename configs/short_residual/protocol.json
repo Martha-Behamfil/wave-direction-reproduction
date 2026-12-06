@@ -1,0 +1,103 @@
+{
+  "version": "r2_shared_4096_v1",
+  "train_target_last": 201599,
+  "validation_target_last": 210383,
+  "test_issue_start": 210384,
+  "step_limit": 8000,
+  "validate_every": 250,
+  "validation_batch_limit": 128,
+  "selection": "Mean of the per-lead circular MAEs on the same valid keys; minimum over saved validation checks; earliest in ties",
+  "history": "R1 declared history and target conditions, shared inputs between targets",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "validation": [
+    {
+      "group": "short",
+      "n": 4096,
+      "grids": 563,
+      "distinct_issues": 3235,
+      "seed": 2026120172,
+      "strata": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "target_rows": [
+        201771,
+        210383
+      ],
+      "window": [
+        201769,
+        210311
+      ],
+      "digest": "a8b7aa24331cd677c87ea2cea74392e28f348e7c2f5a0a6fe4a1f3215d60daff"
+    },
+    {
+      "group": "long",
+      "n": 4096,
+      "grids": 563,
+      "distinct_issues": 2978,
+      "seed": 2026120820,
+      "strata": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07",
+        "2024-08",
+        "2024-09",
+        "2024-10",
+        "2024-11",
+        "2024-12"
+      ],
+      "target_rows": [
+        201889,
+        210383
+      ],
+      "window": [
+        201769,
+        209663
+      ],
+      "digest": "50d2b2f83d72d0e35db7f10b9acbfe0f1edc9f3f30a5a4f393c203004403e2c8"
+    },
+    {
+      "group": "180d",
+      "n": 4096,
+      "grids": 563,
+      "distinct_issues": 2512,
+      "seed": 2026124420,
+      "strata": [
+        "2024-01",
+        "2024-02",
+        "2024-03",
+        "2024-04",
+        "2024-05",
+        "2024-06",
+        "2024-07"
+      ],
+      "target_rows": [
+        205921,
+        210383
+      ],
+      "window": [
+        201600,
+        206063
+      ],
+      "digest": "8239c6b8fe9519b78cb0253353d2a322cdb4980a475f596029840d3a5a4c607e"
+    }
+  ]
+}

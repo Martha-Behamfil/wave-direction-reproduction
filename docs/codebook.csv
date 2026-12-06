@@ -1,0 +1,11 @@
+files,field_or_key,meaning_and_units
+data/datawell/hourly_observations.csv,matched_target_hour_utc,Rounded UTC comparison key; the original measurement-block times are separate.
+data/datawell/hourly_observations.csv,obs_mean_dir_deg_raw;obs_peak_dir_deg_raw,"Instrument mean and peak wave-from direction, degrees under the original reference."
+data/datawell/raw/directional_spectra.csv,frequency and spectral density,Frequency in Hz; density in m^2/Hz; directional fields are per frequency band.
+data/datawell/raw/april_displacement.csv,timestamp and wave displacement,"Timestamped heave, north and west displacement in metres; wave motion only."
+data/datawell/halfhour_qc.csv,decision;qc_flags,"Frozen review of candidate half hours, prior to target-hour selection."
+data/ecmwf/forecast_inventory.csv,issue_utc;lead_h;archive_file;message_sha256,"Issue UTC and lead hours, GRIB2 file path relative to data/ecmwf, native message hash."
+data/ecmwf/paired_observations.csv,issue;station;lead_h;target;paired_valid,"Candidate pair key, UTC target and study inclusion flag. Ten leads form 7,747 valid rows."
+data/ecmwf/paired_observations.csv,obs_deg;ECMWF_deg;ERA5_deg,"Buoy and gridded wave-from directions, degrees. A missing value is not zero."
+data/ndbc/hourly_station_observations.csv,included_in_14lead_common_sample,"Station-hour mask used in the all-14-lead observational comparison; 19,211 true rows."
+data/ndbc/hourly_station_observations.csv,observed_mean_wave_from_direction_deg_true,NDBC directional spectral mean in degrees true; blank denotes unavailable.

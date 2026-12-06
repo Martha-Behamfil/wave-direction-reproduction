@@ -1,2 +1,2 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# The release manifest authenticates exact bytes on every operating system.
+* -text

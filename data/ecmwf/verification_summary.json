@@ -1,0 +1,22 @@
+{
+  "issues": 177,
+  "leads": [
+    3,
+    6,
+    12,
+    24,
+    48,
+    72,
+    120,
+    168,
+    240,
+    360
+  ],
+  "original_mwd_messages": 1770,
+  "newly_ingested": 1391,
+  "existing": 379,
+  "missing": 0,
+  "station_values_compared": 8850,
+  "max_station_error_deg": 1.5231780707836151e-05,
+  "eccodes": "2.50.0"
+}

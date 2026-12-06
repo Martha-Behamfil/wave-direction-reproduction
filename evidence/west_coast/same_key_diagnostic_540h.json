@@ -1,0 +1,43 @@
+{
+  "lead_h": 540,
+  "n_target_station_pairs": 19211,
+  "stations": [
+    "46013",
+    "46042",
+    "46059",
+    "46025",
+    "46026"
+  ],
+  "target_utc": [
+    "2026-01-01T00",
+    "2026-06-30T23"
+  ],
+  "definition": "Comparison of absolute circular losses before and after the frozen 540 h direction correction, using the same target-time and five nearest-gridpoint keys for both references.",
+  "mean_absolute_correction_deg": 1.5632783327260213,
+  "comparison": {
+    "buoy": {
+      "mae_unadjusted_deg": 23.333319806199402,
+      "mae_adjusted_deg": 23.749000685748417,
+      "difference_deg": 0.415680879549014,
+      "worse": 11574,
+      "better": 7637,
+      "tied": 0,
+      "worse_and_opposite_direction": 11274,
+      "mean_increase_if_worse_deg": 1.6107725942920474,
+      "mean_decrease_if_better_deg": 1.3955004097577648
+    },
+    "same_key_era5": {
+      "mae_unadjusted_deg": 22.830852528813313,
+      "mae_adjusted_deg": 23.12961160046968,
+      "difference_deg": 0.2987590716563629,
+      "worse": 11018,
+      "better": 8193,
+      "tied": 0,
+      "worse_and_opposite_direction": 10798,
+      "mean_increase_if_worse_deg": 1.5937209018282747,
+      "mean_decrease_if_better_deg": 1.4427140694194485
+    }
+  },
+  "paired_prediction_sha256": "83ec7b5540e4d2dbc9fade6bb356e491bd79bfd354e3966490385bba99507275",
+  "status": "descriptive same-key post-fit diagnostic; model weights and formal tests unchanged"
+}

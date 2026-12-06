@@ -1,0 +1,11 @@
+{
+ "T_total": 223376,
+ "n_ocean": 563,
+ "feat": 8,
+ "vars": [
+  "mwd",
+  "mdww",
+  "mdts"
+ ],
+ "layout": "0:s_mwd 1:c_mwd 2:s_mdww 3:c_mdww 4:s_mdts 5:c_mdts 6:u10 7:v10"
+}

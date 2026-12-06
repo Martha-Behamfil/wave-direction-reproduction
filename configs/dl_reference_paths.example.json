@@ -1,0 +1,6 @@
+{
+  "R1": "./training_assets",
+  "CACHE_DIR": "./training_assets/h10_cache",
+  "SRC_PRED": "./code/dl_shared",
+  "H10TOOL": "./code/dl_shared"
+}

@@ -1,0 +1,103 @@
+{
+  "ecmwf": {
+    "issues": 177,
+    "leads": [
+      3,
+      6,
+      12,
+      24,
+      48,
+      72,
+      120,
+      168,
+      240,
+      360
+    ],
+    "original_mwd_messages": 1770,
+    "newly_ingested": 1391,
+    "existing": 379,
+    "missing": 0,
+    "station_values_compared": 8850,
+    "max_station_error_deg": 1.5231780707836151e-05,
+    "eccodes": "2.50.0"
+  },
+  "scs_axis": {
+    "shape": [
+      223376,
+      563,
+      8
+    ],
+    "feat_sha256": "e6da6be1bf93bd0e9a0ac0855de2177b8f36ab57469053f2bc8120658f01d5b0",
+    "hourly_axis_matches": true,
+    "times.npy_sha256": "78f59b933b9e9e1b350e3562907de1eb434622e7ad471b08ee683cc5c3c3ad36",
+    "year.npy_sha256": "d7d9df4421dfaa0832256912faa2016ad8dfb062ff654601b4cb0158bfc01365",
+    "month.npy_sha256": "6ac802eeed67aa1b3423dbc1c601510f0564737a0eb1a85d1bf4e414bc152b05"
+  },
+  "short_residual_smoke": {
+    "arch": "dlinear",
+    "seed": 42,
+    "n_val": 4096,
+    "validation_key_sha256": "3b058b3bac0b962d4e36258b17908dbea801b51e2b7ab354918e622afcc509a6",
+    "status": "done",
+    "env": {
+      "torch": "2.11.0+cu128",
+      "cuda": "12.8",
+      "cudnn_enabled": true,
+      "cudnn_benchmark": false,
+      "numpy": "2.1.3",
+      "python": "3.13.5"
+    },
+    "best_step": 1,
+    "reload_check_pass": true,
+    "best_reload_abs_diff": 0.0,
+    "zero_anchor_max_abs_deg": 0.0,
+    "scope": "A portable CPU smoke check of fitting, validation and independent reload; not a full paper result."
+  },
+  "six_hour_fixture": {
+    "full": {
+      "keys": 96,
+      "max_deg": 1.3479608128363907e-05
+    },
+    "wave_only": {
+      "keys": 96,
+      "max_deg": 9.832139539867057e-06
+    },
+    "noM0relative": {
+      "keys": 96,
+      "max_deg": 1.4873157908823487e-05
+    },
+    "noNeighbourhood": {
+      "keys": 96,
+      "max_deg": 1.3412730311301857e-05
+    }
+  },
+  "six_hour_material_identical_checks": {
+    "train": 4096,
+    "validation": 4096
+  },
+  "m5_m3_f1_replay": {
+    "status": "verified",
+    "fold": "f1",
+    "training": "2001\u20132019",
+    "validation": 2020,
+    "test": "2021 H1",
+    "mean_wave_direction": {
+      "M0_clim": {
+        "replayed_mae_deg": 19.401729583740234,
+        "reference_mae_deg": 19.401735305786133,
+        "delta_deg": -5.7220458984375e-06
+      },
+      "M3_v6": {
+        "replayed_mae_deg": 19.899322509765625,
+        "reference_mae_deg": 19.899316787719727,
+        "delta_deg": 5.7220458984375e-06
+      },
+      "M5_v7D": {
+        "replayed_mae_deg": 15.836503028869629,
+        "reference_mae_deg": 15.836504936218262,
+        "delta_deg": -1.9073486328125e-06
+      }
+    }
+  },
+  "scope": "Full data integrity and selected independent train/evaluate checks; no rerun of the full training matrix."
+}

@@ -1,0 +1,30 @@
+{
+  "status": "regional_linear_heads_selected_on_complete_2024",
+  "selected": [
+    {
+      "lead": 1,
+      "design": "A",
+      "ridge_lambda": 0.2,
+      "validation_mae": 0.3506542678913709,
+      "validation_count": 3715209,
+      "file": "L1_selected.npz",
+      "sha256": "80b42f62ba4ab10a695560b24cdc3b7d72d07d37ce2aa3dcd3234a7379317fda",
+      "training_candidate_sha256": "4454051be3a0acfb18249fce670ca6339082cbcd8802e357ed53a3dc6cdd88db"
+    },
+    {
+      "lead": 3,
+      "design": "A",
+      "ridge_lambda": 0.2,
+      "validation_mae": 1.4148079830165765,
+      "validation_count": 3714363,
+      "file": "L3_selected.npz",
+      "sha256": "67f0a8203e2ee1bf5f73d056e4e0aeeebb3b996761cdd92d862fdd47aab13642",
+      "training_candidate_sha256": "82a0efbccfd695799b2d6fda75c6da8166659132e020a83f249e002f54f52edd"
+    }
+  ],
+  "no_refit_on_validation": true,
+  "test_observations_read": false,
+  "selection_config_sha256": "ea2d156bcfb6cbfbfb35d654341ed6d07e00d1211167bc04c281e2117b957b2b",
+  "elapsed_seconds": 19.656373500823975,
+  "scope": "Linear-head stage only; clean 6h residual head and long-lead slow correction remain separate stages."
+}

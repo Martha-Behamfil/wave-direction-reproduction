@@ -1,0 +1,17 @@
+{
+  "checkpoint_count": 159,
+  "original_input_replay_run_count": 159,
+  "checkpoint_count_by_protocol": {
+    "shared_m0_control": 60,
+    "shared_m0_task": 60,
+    "fixed_short": 30,
+    "persistence_residual": 9
+  },
+  "issue_and_lead_comparisons": 1971,
+  "maximum_circular_mae_difference_deg": 0.00023532452190266895,
+  "portable_replay_run_count": 159,
+  "portable_issue_and_lead_comparisons": 657,
+  "portable_maximum_circular_mae_difference_deg": 0.000192926415818917,
+  "portable_cpu_run_count": 3,
+  "full_training_matrix_rerun": false
+}

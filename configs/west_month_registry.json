@@ -1,0 +1,544 @@
+{
+  "months": {
+    "201901": {
+      "archive": "data/raw/era5_west/201901_era5.nc",
+      "sha256": "27984029fb71e2d66efc6f8e4da2602454967ca1355419e9280c229bac941541",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "201902": {
+      "archive": "data/raw/era5_west/201902_era5.nc",
+      "sha256": "d1f93f65a667d49ac85f9d76b351893c7680eabbfb4f459dde4270cc5f80d6d2",
+      "hours": 672,
+      "archived_checksum_available": true
+    },
+    "201903": {
+      "archive": "data/raw/era5_west/201903_era5.nc",
+      "sha256": "664819e3a8db0ff392a28ed4c6dcef69901756d1476d978f68f8b4398aa08be1",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "201904": {
+      "archive": "data/raw/era5_west/201904_era5.nc",
+      "sha256": "5bb7c7b654d8846430d84e84f5358ded99af1465c4d7d1781780be0763a24cee",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "201905": {
+      "archive": "data/raw/era5_west/201905_era5.nc",
+      "sha256": "04ea6a50fa27abdf8b3c22e16ebea7c328060f95333979361a0da653a2d0b4e6",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "201906": {
+      "archive": "data/raw/era5_west/201906_era5.nc",
+      "sha256": "0fb8fb5ebe0ea22f3db193443d1533324967cc603d3f90499fe4848190696f0d",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "201907": {
+      "archive": "data/raw/era5_west/201907_era5.nc",
+      "sha256": "aa7af40f41f8c9e31fc0a927d22f423f7c2c87363374e815c6b3144f38d3e187",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "201908": {
+      "archive": "data/raw/era5_west/201908_era5.nc",
+      "sha256": "f8d7148721ddf4e8c9d0b6577c0f82ba744b9dee248ea9956d4b708699c4fcf3",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "201909": {
+      "archive": "data/raw/era5_west/201909_era5.nc",
+      "sha256": "d5c3a152d1886ce2730fcb64465f790fb4ee50b0c3dce0bf7b45151cc7fa66c0",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "201910": {
+      "archive": "data/raw/era5_west/201910_era5.nc",
+      "sha256": "f2c9dae5d609971c7f3f5ad2de537abdfa7df54d95bdb23dd9760492e2ec54d9",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "201911": {
+      "archive": "data/raw/era5_west/201911_era5.nc",
+      "sha256": "f2b9356b5ed151be2ec90a821c5fc30483725e1e2d589bab7ce0ed9e786ef10f",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "201912": {
+      "archive": "data/raw/era5_west/201912_era5.nc",
+      "sha256": "2a99dcde48f197ceb9acb219c6c507c939a2c667098ab7907cc946d31670d385",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202001": {
+      "archive": "data/raw/era5_west/202001_era5.nc",
+      "sha256": "850562f7cd556fae693a60c2dc20c264cc29a073fedd8b9e2334c7a419599e1a",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202002": {
+      "archive": "data/raw/era5_west/202002_era5.nc",
+      "sha256": "657b33d936368e960e3c74d5c2c4aee6ffa2164101ed6db89172198857d4f743",
+      "hours": 696,
+      "archived_checksum_available": true
+    },
+    "202003": {
+      "archive": "data/raw/era5_west/202003_era5.nc",
+      "sha256": "f168b897ff6d37b8e6a57d2ba9558d2ec0bcd43833f3ac45f0d0a30ab9091825",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202004": {
+      "archive": "data/raw/era5_west/202004_era5.nc",
+      "sha256": "c547c82cb735132188090b3a5d1acb51b32e22a8187087d5e93a9bb640c61e7f",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202005": {
+      "archive": "data/raw/era5_west/202005_era5.nc",
+      "sha256": "b9639c48cabe8b3f80caa9262fcf7c2da3633b1b588b6b33f082a6c9102cee49",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202006": {
+      "archive": "data/raw/era5_west/202006_era5.nc",
+      "sha256": "2c25e2241ba48a73f292c42f6e20baf81c763379c993ff6eb16ea907beac2c34",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202007": {
+      "archive": "data/raw/era5_west/202007_era5.nc",
+      "sha256": "271d3a67faf678977f25c45aac346a514864ade59844e0698df50eb4ad5642d8",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202008": {
+      "archive": "data/raw/era5_west/202008_era5.nc",
+      "sha256": "930106cae0f721216ad693da95d0585b1cf9f78890ac5bc6ea776aa497d3ced7",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202009": {
+      "archive": "data/raw/era5_west/202009_era5.nc",
+      "sha256": "e8150ece2f85537ee054f0cd229d49ae770e7f4af4106e0e776193c99f7424a0",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202010": {
+      "archive": "data/raw/era5_west/202010_era5.nc",
+      "sha256": "c19d5a917ce94d6ad0940acffa25a37982b8f94d3753edee747b2f4266e59544",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202011": {
+      "archive": "data/raw/era5_west/202011_era5.nc",
+      "sha256": "2e6c2707dde579309a1f45cef59e232a8635091121a21617874cb506ac1156e9",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202012": {
+      "archive": "data/raw/era5_west/202012_era5.nc",
+      "sha256": "1be86e6c6e72a050c740f37e4df611cae3b9ac0de12f7f4443cbbfe75820fb0c",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202101": {
+      "archive": "data/raw/era5_west/202101_era5.nc",
+      "sha256": "8af5e4969ff8c68f3b2c77e84368ef44bde5e9000b3ad6e02e6af8f1818b5508",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202102": {
+      "archive": "data/raw/era5_west/202102_era5.nc",
+      "sha256": "d10e5bc9fab7abec501506b9393f49e3bfc5eade92f526b3794c19b573ddf2d9",
+      "hours": 672,
+      "archived_checksum_available": true
+    },
+    "202103": {
+      "archive": "data/raw/era5_west/202103_era5.nc",
+      "sha256": "a3a106a9e85e24e360f21825bf2df43f7bc37b110fe7cd389f406fa39230a749",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202104": {
+      "archive": "data/raw/era5_west/202104_era5.nc",
+      "sha256": "b1eb47cd719fc35ec90117df065103536fa2c343881415f5d03ee1a10b438007",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202105": {
+      "archive": "data/raw/era5_west/202105_era5.nc",
+      "sha256": "cb798deef9d5d967dbe1a14b79b1466df11a77738eda67c5d7d409761a96b5b6",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202106": {
+      "archive": "data/raw/era5_west/202106_era5.nc",
+      "sha256": "938fec938b444362f43f965bf957764bd82036a7594e947518f33e78374384e3",
+      "hours": 720,
+      "archived_checksum_available": false
+    },
+    "202107": {
+      "archive": "data/raw/era5_west/202107_era5.nc",
+      "sha256": "901aae7ce16a889bdf56b67100745689b18d43b6e73041a39033bed9fefbc733",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202108": {
+      "archive": "data/raw/era5_west/202108_era5.nc",
+      "sha256": "ad0c436c25368e144207c024a0a1163249f8a50d471705b02ffcd21bc60d4b5d",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202109": {
+      "archive": "data/raw/era5_west/202109_era5.nc",
+      "sha256": "c4183f7239165c14c4eb014fce75f9965b18da9301447c6e40813458e50f1f5a",
+      "hours": 720,
+      "archived_checksum_available": false
+    },
+    "202110": {
+      "archive": "data/raw/era5_west/202110_era5.nc",
+      "sha256": "74173b704381fbc45ed145bef910d80cefbb947fcabdbd5c91c382e1f174f58c",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202111": {
+      "archive": "data/raw/era5_west/202111_era5.nc",
+      "sha256": "47e9e9ad41efad4bd2167bb7345315ed3d973ec485784c829fa1f0f2774a53b0",
+      "hours": 720,
+      "archived_checksum_available": false
+    },
+    "202112": {
+      "archive": "data/raw/era5_west/202112_era5.nc",
+      "sha256": "1c5906b62be47a3b16518ab7414db3736aa0e4d74632e1d609afc324f1392009",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202201": {
+      "archive": "data/raw/era5_west/202201_era5.nc",
+      "sha256": "936f56607990b48e0938950f24749e28a1defa3d1e28398c70828f6e082bb370",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202202": {
+      "archive": "data/raw/era5_west/202202_era5.nc",
+      "sha256": "14fbb84e05691a1341996df0b70d9a970b007bf6b3866b04c5303282767c48a6",
+      "hours": 672,
+      "archived_checksum_available": false
+    },
+    "202203": {
+      "archive": "data/raw/era5_west/202203_era5.nc",
+      "sha256": "164108ad9220cf4f600cacfbd6b4c620f5104603537b53df468443485aeb1a74",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202204": {
+      "archive": "data/raw/era5_west/202204_era5.nc",
+      "sha256": "6527e4b6a83d0f7f22250350cda3f930d0eefb30fa8bf8a7349b732f8b3ab934",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202205": {
+      "archive": "data/raw/era5_west/202205_era5.nc",
+      "sha256": "3bb55ebe2fac5c56103231372ed642c870189476eee1b1f33dd623f16d83dafe",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202206": {
+      "archive": "data/raw/era5_west/202206_era5.nc",
+      "sha256": "53587e5d6ff5da440ef04873ead8c18978d35a92ecfc317a0a6d0346c14e03aa",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202207": {
+      "archive": "data/raw/era5_west/202207_era5.nc",
+      "sha256": "531b148f49723fc0322155ff19b078aa4e20221c8e7e7260c0655b548467167a",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202208": {
+      "archive": "data/raw/era5_west/202208_era5.nc",
+      "sha256": "8f81e1603073d8597a7a4da97bc2b08a32dbd0a218c846ba53880e7e004376aa",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202209": {
+      "archive": "data/raw/era5_west/202209_era5.nc",
+      "sha256": "bfbfa5a0e72e6caf08d95b28995bb5f616a2af9640b1733b1e1b7cb811df86ec",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202210": {
+      "archive": "data/raw/era5_west/202210_era5.nc",
+      "sha256": "cdaa785cad5190f5969e3aa6cbf5b564c7eae4ff2f131e3d51eabf6932e457d0",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202211": {
+      "archive": "data/raw/era5_west/202211_era5.nc",
+      "sha256": "1df66fcc2c2e00f3badee66fc95c359b40101b1073ed8d447a604d9687394dce",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202212": {
+      "archive": "data/raw/era5_west/202212_era5.nc",
+      "sha256": "7b28ec2c87824f00c2020b00de04b8f2020a2124587e6836e48e630193df0563",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202301": {
+      "archive": "data/raw/era5_west/202301_era5.nc",
+      "sha256": "12b25061dd2799a4567cbcd1ba4393ec736c6260a26e0ae81f31b86597576abf",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202302": {
+      "archive": "data/raw/era5_west/202302_era5.nc",
+      "sha256": "b9bd7fe2109a5e143a20b76bcacaa51f985369e2b2d5bd49b8cae68cb0fc0250",
+      "hours": 672,
+      "archived_checksum_available": true
+    },
+    "202303": {
+      "archive": "data/raw/era5_west/202303_era5.nc",
+      "sha256": "3d6d34557c8053650c0e6ca158a6e15cdea71cdad38d215ee007e48a825907e6",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202304": {
+      "archive": "data/raw/era5_west/202304_era5.nc",
+      "sha256": "457e5c6cbbbdd3c593bcef49ca5836dee204387b7b8a24ff0c881ba34a6188df",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202305": {
+      "archive": "data/raw/era5_west/202305_era5.nc",
+      "sha256": "2ae78d45c3e381688253016be149fe7cba5d36caa617e14ea8d52d1092129fd4",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202306": {
+      "archive": "data/raw/era5_west/202306_era5.nc",
+      "sha256": "b3f8879f49a3cbc90c77bf6bb804119c0c117fa3fb3a0aabdb73b3fbb811dfba",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202307": {
+      "archive": "data/raw/era5_west/202307_era5.nc",
+      "sha256": "7762d2deb9788addd9c593bad820c3550090282a908bb2b167d4960b7229b78e",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202308": {
+      "archive": "data/raw/era5_west/202308_era5.nc",
+      "sha256": "3231fd9e4371f7166312510097c74815bff983042744f3641dcca94dcce32e26",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202309": {
+      "archive": "data/raw/era5_west/202309_era5.nc",
+      "sha256": "40cf13aac4896444e0fe70efb83159c4247df36fbda1c93298b197ef8d3761e0",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202310": {
+      "archive": "data/raw/era5_west/202310_era5.nc",
+      "sha256": "dd55cee53bc2597b7b02d1e027dd4c9e2ad0c48c44f7ebcb83e9602e97590df9",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202311": {
+      "archive": "data/raw/era5_west/202311_era5.nc",
+      "sha256": "603623f7ce44d14ea5748fffe1922164a77e45f7d95466a3d5924915d08ff274",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202312": {
+      "archive": "data/raw/era5_west/202312_era5.nc",
+      "sha256": "4f21008b40b52dfb9b0cbd179b8b10b78359a62213a16cd3250f127eba5896b9",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202401": {
+      "archive": "data/raw/era5_west/202401_era5.nc",
+      "sha256": "e4ab5fe97ad8f3e274b96dd59151eb6e4ef970d50e4916e72ff1fd53c15062b9",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202402": {
+      "archive": "data/raw/era5_west/202402_era5.nc",
+      "sha256": "353b029289a2dcea807a8c27187f7832eb66155e79a08a47ae6339174f9706f6",
+      "hours": 696,
+      "archived_checksum_available": false
+    },
+    "202403": {
+      "archive": "data/raw/era5_west/202403_era5.nc",
+      "sha256": "0d0b0b841532697e2f959e6b2442a97fba73fbcd01cff66235fbe2d28b4cb7b2",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202404": {
+      "archive": "data/raw/era5_west/202404_era5.nc",
+      "sha256": "7606edf13240e8a62f69d09d682d0951aaa9b4a452e76be2ba07d4e2c740d0cf",
+      "hours": 720,
+      "archived_checksum_available": false
+    },
+    "202405": {
+      "archive": "data/raw/era5_west/202405_era5.nc",
+      "sha256": "7ca2ea4e1b885d6c1b35a64fbdd2feecb0a3a9bd39849c55d7441a5732a91edd",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202406": {
+      "archive": "data/raw/era5_west/202406_era5.nc",
+      "sha256": "cf24a1d8c8bc2f3ee90270514c9ede8203c9680026742cc252868df9a0a6bf9c",
+      "hours": 720,
+      "archived_checksum_available": false
+    },
+    "202407": {
+      "archive": "data/raw/era5_west/202407_era5.nc",
+      "sha256": "084153f7b1cc4f3d4433b2a5cb156f09a2ff10a0fd44b3ec7a984251e4f5480b",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202408": {
+      "archive": "data/raw/era5_west/202408_era5.nc",
+      "sha256": "fdbfc1eead9b57a7da3bda293adea04c8e2f24ffba42d206011b9d3a252825f1",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202409": {
+      "archive": "data/raw/era5_west/202409_era5.nc",
+      "sha256": "a1b0c683ecdddb95731884f112c1075f33451d6ddf9bac24d576e068f3f0d697",
+      "hours": 720,
+      "archived_checksum_available": false
+    },
+    "202410": {
+      "archive": "data/raw/era5_west/202410_era5.nc",
+      "sha256": "03d909805743c4eb4a2647426f19f61278b1d7b19cf34b9af21ecfcb6fd22660",
+      "hours": 744,
+      "archived_checksum_available": false
+    },
+    "202411": {
+      "archive": "data/raw/era5_west/202411_era5.nc",
+      "sha256": "3cebe5162fbb5f5890b97f226b8c474cd81a735fa475e3be6770ee3f0ad37e89",
+      "hours": 720,
+      "archived_checksum_available": false
+    },
+    "202412": {
+      "archive": "data/raw/era5_west/202412_era5.nc",
+      "sha256": "8d930f559145b1091900b6cf0284f86c13eae9bcb063f81a2f31f098c09c7c4c",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202501": {
+      "archive": "data/raw/era5_west/202501_era5.nc",
+      "sha256": "caf9d56c967861ff104c436104fe09d561eaa9fc1e34f88c3b69f2cb2dcc485b",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202502": {
+      "archive": "data/raw/era5_west/202502_era5.nc",
+      "sha256": "fc75d9c3478b135c6922b830264285457ef2947889f0939e4315c8604ed26cbb",
+      "hours": 672,
+      "archived_checksum_available": true
+    },
+    "202503": {
+      "archive": "data/raw/era5_west/202503_era5.nc",
+      "sha256": "9b6e72a9d6c1832c14d391e602b71f5830c696eb8c98cd4aa435062668fb51cb",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202504": {
+      "archive": "data/raw/era5_west/202504_era5.nc",
+      "sha256": "02d6a752c5cfd63671bb9a60a38e886ef7c7d58484c67885d8ee46043d443710",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202505": {
+      "archive": "data/raw/era5_west/202505_era5.nc",
+      "sha256": "cc817e6b6ab39a6b0ebeff29cf1f9e7e6e32cb4509a4391c6808020c21e911ef",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202506": {
+      "archive": "data/raw/era5_west/202506_era5.nc",
+      "sha256": "2cb81d8a6be51dbf06a7579e062c8b3c3c95b4f16c70e32f84a2100b1dc24b15",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202507": {
+      "archive": "data/raw/era5_west/202507_era5.nc",
+      "sha256": "d3c6d3da5d08641e592fb0ea60f49403676fa12af1f202f428775bf2da426caa",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202508": {
+      "archive": "data/raw/era5_west/202508_era5.nc",
+      "sha256": "a028f19056b1eaa52fd295778f50155209de330a9726efa025f02746c1e275bc",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202509": {
+      "archive": "data/raw/era5_west/202509_era5.nc",
+      "sha256": "3d412b5b8d76aa119526010473ad0b6cf6d3413e84308b576f8acb6c657b19a2",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202510": {
+      "archive": "data/raw/era5_west/202510_era5.nc",
+      "sha256": "b763b2a1fc3e9e36197045bef1aa9181e7787a015a8e36a6c84574ebe0b4f6a5",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202511": {
+      "archive": "data/raw/era5_west/202511_era5.nc",
+      "sha256": "3d38b8339ed8f7bce102e1e143685ca570530af61d325983fa310ec59887a286",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202512": {
+      "archive": "data/raw/era5_west/202512_era5.nc",
+      "sha256": "20699bd14cf187b9661f82520bdf0f59c879628cec2d69f9799ba342b5e5f2ae",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202601": {
+      "archive": "data/raw/era5_west/202601_era5.nc",
+      "sha256": "6e2ce1689b825e13f59152f9533182de8c1bce9c3d6335bb573abd77569cc367",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202602": {
+      "archive": "data/raw/era5_west/202602_era5.nc",
+      "sha256": "7eee9d75e745f759ca11a1c19903a1e40c541792b896aec2090912cf95f9ec68",
+      "hours": 672,
+      "archived_checksum_available": true
+    },
+    "202603": {
+      "archive": "data/raw/era5_west/202603_era5.nc",
+      "sha256": "ca7bcd8eaf641d255790b13e33692422eadd76b2e3539c74f319f94956ff1a46",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202604": {
+      "archive": "data/raw/era5_west/202604_era5.nc",
+      "sha256": "f7188ec5dbc63c95d4d5db8d5340268c25f7ea86b30cce8c0ad543b7e111d55f",
+      "hours": 720,
+      "archived_checksum_available": true
+    },
+    "202605": {
+      "archive": "data/raw/era5_west/202605_era5.nc",
+      "sha256": "50b88d8ea5b200caeeb8c1ca94b7c93266924474dc8bcbaff54f3100558df216",
+      "hours": 744,
+      "archived_checksum_available": true
+    },
+    "202606": {
+      "archive": "data/raw/era5_west/202606_era5.nc",
+      "sha256": "e141ccde7700fd63f22e3ef985c5fe56cefc7ca83f791a46bdbc82cd95fb7d90",
+      "hours": 720,
+      "archived_checksum_available": true
+    }
+  }
+}

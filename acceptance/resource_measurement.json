@@ -1,0 +1,7 @@
+{
+  "wall_seconds": 54.23,
+  "peak_sampled_process_tree_rss_bytes": 522100736,
+  "rss_sampling_interval_seconds": 0.15,
+  "command": "python -X utf8 reproduce.py",
+  "python_version": "3.13.5"
+}

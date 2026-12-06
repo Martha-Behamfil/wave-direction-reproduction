@@ -1,0 +1,10 @@
+Study,Target and time convention,Method and primary inputs,Evaluation protocol
+Halicki et al. (2025),Significant wave height at 1–12 h,Neural networks compared at a single Baltic Sea buoy,Wave-height error at one station
+Kim et al. (2022),"Significant wave height, mean period and mean wave direction up to 48 h",Wave network guided by spatiotemporal geographic information,Forecast performance for multiple wave variables
+Campos et al. (2025),Significant wave height and wind speed from week two onward,NOAA operational ensemble forecasts and probabilistic evaluation,Subseasonal forecast skill for sea state and wind
+Scala et al. (2025),"Wave direction, significant wave height and peak period over the next 24 h",Regional ConvLSTM using wind and wave data and topography,Mediterranean gridded products and buoy observations
+Portillo Juan et al. (2026),"Forecasts of wave height, period and direction",Historical buoy windows used to compare LSTM and random forests,Out-of-time tests for one buoy
+Song and Jiang (2023),Single-point directional wave spectrum reconstructed from a prescribed wind field,Spatiotemporal wind-field information and a CNN,Wave-spectrum reconstruction at an open-ocean site
+Zhang et al. (2025),"Global forecasts of significant wave height, mean period and mean wave direction",OceanCastNet using wave states and IFS forecast winds,Verification against global gridded data and observations
+Wang et al. (2026),"Regional forecasts of wave variables, including mean wave direction",SWAN-PINN with a wave-energy balance constraint,Spatiotemporal evaluation of regional wave variables
+Proposed method,Total mean wave direction in a monsoon-influenced sea at 1 h–180 d,"Wind and wave history, circular regression and seasonal climatology",Lead-specific gains over climatology and separate verification with independent buoys

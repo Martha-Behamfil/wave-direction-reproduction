@@ -1,0 +1,60 @@
+{
+  "status": "regional_linear_heads_selected_on_complete_2024",
+  "selected": [
+    {
+      "lead": 6,
+      "design": "A",
+      "ridge_lambda": 0.2,
+      "validation_mae": 3.1854544716275273,
+      "validation_count": 3713094,
+      "file": "L6_selected.npz",
+      "sha256": "40425f1e39adc269cf103ff331ba1ece10308ab804f5028d820519e31b4c3dcd",
+      "training_candidate_sha256": "fd6c4acf433cc0a4dd6d41358b1240fee9e42111984f037eb1257602bcde8a0a"
+    },
+    {
+      "lead": 12,
+      "design": "A",
+      "ridge_lambda": 5.0,
+      "validation_mae": 6.626758117762275,
+      "validation_count": 3710556,
+      "file": "L12_selected.npz",
+      "sha256": "1e93444c927fffa725ffa93ae3494b41bcb5e49d12065f548ce06506c642223d",
+      "training_candidate_sha256": "3cf04617faaa3142250202e13b19e1ffcb9552087aacdedd777fbf86de9f940e"
+    },
+    {
+      "lead": 24,
+      "design": "A",
+      "ridge_lambda": 25.0,
+      "validation_mae": 11.638157416849841,
+      "validation_count": 3705480,
+      "file": "L24_selected.npz",
+      "sha256": "33902480945649e73301950e5df4540eb9edcb0a09e1783354287b9bccc0cf17",
+      "training_candidate_sha256": "dce8a3cd0587ec2c09f718973e3bbb1188c31268fab5c57349c4381bbd80cfbe"
+    },
+    {
+      "lead": 48,
+      "design": "A",
+      "ridge_lambda": 200.0,
+      "validation_mae": 18.43653817891085,
+      "validation_count": 3695328,
+      "file": "L48_selected.npz",
+      "sha256": "7e9fa3761488f2b428600fb5a25827306776e99bf702c36ff664f6e1929e67ee",
+      "training_candidate_sha256": "d47e7f7192c209eb7d3a8aede05b92d38153465eb8e1110c58af404cf36f5801"
+    },
+    {
+      "lead": 72,
+      "design": "A",
+      "ridge_lambda": 200.0,
+      "validation_mae": 21.92829842871891,
+      "validation_count": 3685176,
+      "file": "L72_selected.npz",
+      "sha256": "7cb6e798a9ffaa33252ee0e239dd86854fbc20234e6d42761104207642ba3287",
+      "training_candidate_sha256": "9d1b7e053b78d75d1deb95e70b32cd7affebd916b439a0ee097337d999b1c542"
+    }
+  ],
+  "no_refit_on_validation": true,
+  "test_observations_read": false,
+  "selection_config_sha256": "c2f5bbdbfa0b924fea80fdc7dbcfdbefa69a5d4316faeea33725b245adbfafba",
+  "elapsed_seconds": 31.210390090942383,
+  "scope": "Linear-head stage only; clean 6h residual head and long-lead slow correction remain separate stages."
+}

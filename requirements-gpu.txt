@@ -1,0 +1,3 @@
+-r requirements-cpu.txt
+# After installing these dependencies, use the command in docs/REPRODUCTION.md
+# to install the matching CUDA 12.8 PyTorch build from its official index.

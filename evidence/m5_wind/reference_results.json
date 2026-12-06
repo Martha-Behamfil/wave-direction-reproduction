@@ -1,0 +1,668 @@
+{
+  "config": {
+    "version": "m5_v7D_conditional_wind_v1",
+    "weights": "e1_results/v7_weights_main.npz (main fold: train 2001–2023, validate in 2024, test in 2025 and the first half of 2026, with the analytical M3 baseline)",
+    "zero_gate": "Rebuilt forecasts versus e1_preds_main.npz across 12,992 times and 563 points. Maximum angular difference across three variables is 0.000000° (m5_wind_sens/zero_gate.json).",
+    "seeds": [
+      101,
+      202,
+      303
+    ],
+    "vector_rmse_m_s": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "wind_times": "Same-time conditional estimation: inputs are wind at t, t-24h, t-72h (all inside the evaluation window); no future wind by construction",
+    "noise": "Four spatial modes [1,x,y,x*y], independent u/v AR(1) coefficients rho=exp(-1/6); realized vector RMSE calibrated over source axis (identical generator to wind_sens_full)",
+    "protocol": "Frozen W_v7D/W_v6/W_h/BC/wind_clim; only build_feats recomputed from perturbed wind; no re-fitting; base (pred_M3) is wind-climatology-only and unchanged",
+    "evaluation": "All 12992 hours x 563 ocean points of the legal test window (conditional estimation has no issue-time subsampling)",
+    "statistics": "paired_block_stats identical to wind_sens_full: 7-day and 14-day blocks, 5000 bootstrap, anchor_issue_idx=210384",
+    "seed_interpretation": "Fixed three perturbation realizations; average errors, not averaged predictions; no independent replication claim"
+  },
+  "zero_gate": {
+    "status": "passed",
+    "detail": "see m5_wind_sens/zero_gate.json"
+  },
+  "interpretation": "Same-time conditional estimation sensitivity only: inputs are wind at t and lags t-24h/t-72h; NOT a test of future target-time (t+L) wind forecast error. mwd is the primary target; mdww/mdts supplementary. Cross-mode DeltaMAE comparison with advance-forecast experiments is not valid (different windows and target definitions). Sigma values are simulation settings.",
+  "per_sigma": {
+    "1": {
+      "cases": [
+        {
+          "seed": 101,
+          "sigma": 1.0,
+          "measured_rmse": 1.0000000000052507,
+          "vars": {
+            "mwd": {
+              "mae": 23.17473602294922,
+              "delta": 0.1882380247116089
+            },
+            "mdww": {
+              "mae": 31.861896514892578,
+              "delta": 0.3846275806427002
+            },
+            "mdts": {
+              "mae": 24.217212677001953,
+              "delta": 0.14053645730018616
+            }
+          }
+        },
+        {
+          "seed": 202,
+          "sigma": 1.0,
+          "measured_rmse": 0.9999999999984549,
+          "vars": {
+            "mwd": {
+              "mae": 23.2874755859375,
+              "delta": 0.3009594678878784
+            },
+            "mdww": {
+              "mae": 31.969263076782227,
+              "delta": 0.49201253056526184
+            },
+            "mdts": {
+              "mae": 24.275943756103516,
+              "delta": 0.1992398053407669
+            }
+          }
+        },
+        {
+          "seed": 303,
+          "sigma": 1.0,
+          "measured_rmse": 0.9999999999870218,
+          "vars": {
+            "mwd": {
+              "mae": 23.268829345703125,
+              "delta": 0.28233784437179565
+            },
+            "mdww": {
+              "mae": 31.931310653686523,
+              "delta": 0.454054594039917
+            },
+            "mdts": {
+              "mae": 24.287477493286133,
+              "delta": 0.2108088880777359
+            }
+          }
+        }
+      ],
+      "vars": {
+        "mwd": {
+          "fixed_seed_mean_error_difference": 0.2571783950844346,
+          "mae_cases": [
+            23.17473602294922,
+            23.2874755859375,
+            23.268829345703125
+          ],
+          "delta_cases": [
+            0.1882380247116089,
+            0.3009594678878784,
+            0.28233784437179565
+          ],
+          "paired_7day": {
+            "mean_difference": 0.25717839508443463,
+            "ci95": [
+              0.21006252606432574,
+              0.3047557492290095
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 0.2571783950844347,
+            "ci95": [
+              0.20262518858118045,
+              0.3112686439949913
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        },
+        "mdww": {
+          "fixed_seed_mean_error_difference": 0.4435650238767634,
+          "mae_cases": [
+            31.861896514892578,
+            31.969263076782227,
+            31.931310653686523
+          ],
+          "delta_cases": [
+            0.3846275806427002,
+            0.49201253056526184,
+            0.454054594039917
+          ],
+          "paired_7day": {
+            "mean_difference": 0.4435650238767634,
+            "ci95": [
+              0.3784948232820944,
+              0.5118378379039084
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 0.44356502387676333,
+            "ci95": [
+              0.3711969245601119,
+              0.5196271931589369
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        },
+        "mdts": {
+          "fixed_seed_mean_error_difference": 0.18352829251503125,
+          "mae_cases": [
+            24.217212677001953,
+            24.275943756103516,
+            24.287477493286133
+          ],
+          "delta_cases": [
+            0.14053645730018616,
+            0.1992398053407669,
+            0.2108088880777359
+          ],
+          "paired_7day": {
+            "mean_difference": 0.18352829251503117,
+            "ci95": [
+              0.14439328794698852,
+              0.22191844580229148
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 0.18352829251503122,
+            "ci95": [
+              0.13663940519207382,
+              0.2290967127576193
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        }
+      }
+    },
+    "2": {
+      "cases": [
+        {
+          "seed": 101,
+          "sigma": 2.0,
+          "measured_rmse": 2.0000000000105014,
+          "vars": {
+            "mwd": {
+              "mae": 24.226913452148438,
+              "delta": 1.240403175354004
+            },
+            "mdww": {
+              "mae": 33.400516510009766,
+              "delta": 1.9232604503631592
+            },
+            "mdts": {
+              "mae": 25.058818817138672,
+              "delta": 0.9821154475212097
+            }
+          }
+        },
+        {
+          "seed": 202,
+          "sigma": 2.0,
+          "measured_rmse": 1.9999999999969098,
+          "vars": {
+            "mwd": {
+              "mae": 24.403949737548828,
+              "delta": 1.417453408241272
+            },
+            "mdww": {
+              "mae": 33.60152053833008,
+              "delta": 2.1242809295654297
+            },
+            "mdts": {
+              "mae": 25.145048141479492,
+              "delta": 1.068361759185791
+            }
+          }
+        },
+        {
+          "seed": 303,
+          "sigma": 2.0,
+          "measured_rmse": 1.9999999999740437,
+          "vars": {
+            "mwd": {
+              "mae": 24.345300674438477,
+              "delta": 1.3588087558746338
+            },
+            "mdww": {
+              "mae": 33.55182647705078,
+              "delta": 2.07454776763916
+            },
+            "mdts": {
+              "mae": 25.144731521606445,
+              "delta": 1.0680426359176636
+            }
+          }
+        }
+      ],
+      "vars": {
+        "mwd": {
+          "fixed_seed_mean_error_difference": 1.3388881871211642,
+          "mae_cases": [
+            24.226913452148438,
+            24.403949737548828,
+            24.345300674438477
+          ],
+          "delta_cases": [
+            1.240403175354004,
+            1.417453408241272,
+            1.3588087558746338
+          ],
+          "paired_7day": {
+            "mean_difference": 1.3388881871211653,
+            "ci95": [
+              1.2054775069582717,
+              1.4744988534436807
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 1.3388881871211655,
+            "ci95": [
+              1.178007417138656,
+              1.4985721699498804
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        },
+        "mdww": {
+          "fixed_seed_mean_error_difference": 2.0406970406554095,
+          "mae_cases": [
+            33.400516510009766,
+            33.60152053833008,
+            33.55182647705078
+          ],
+          "delta_cases": [
+            1.9232604503631592,
+            2.1242809295654297,
+            2.07454776763916
+          ],
+          "paired_7day": {
+            "mean_difference": 2.0406970406554072,
+            "ci95": [
+              1.8403087007936643,
+              2.2570119532165487
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 2.0406970406554072,
+            "ci95": [
+              1.7873675159065132,
+              2.303438302601529
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        },
+        "mdts": {
+          "fixed_seed_mean_error_difference": 1.03950658990872,
+          "mae_cases": [
+            25.058818817138672,
+            25.145048141479492,
+            25.144731521606445
+          ],
+          "delta_cases": [
+            0.9821154475212097,
+            1.068361759185791,
+            1.0680426359176636
+          ],
+          "paired_7day": {
+            "mean_difference": 1.0395065899087208,
+            "ci95": [
+              0.9265096126550016,
+              1.152799646042286
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 1.0395065899087208,
+            "ci95": [
+              0.8969875525110406,
+              1.1803081761660819
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        }
+      }
+    },
+    "3": {
+      "cases": [
+        {
+          "seed": 101,
+          "sigma": 3.0,
+          "measured_rmse": 3.0000000000215983,
+          "vars": {
+            "mwd": {
+              "mae": 26.517553329467773,
+              "delta": 3.531083106994629
+            },
+            "mdww": {
+              "mae": 36.29685592651367,
+              "delta": 4.819623947143555
+            },
+            "mdts": {
+              "mae": 26.989599227905273,
+              "delta": 2.9128971099853516
+            }
+          }
+        },
+        {
+          "seed": 202,
+          "sigma": 3.0,
+          "measured_rmse": 3.000000000020489,
+          "vars": {
+            "mwd": {
+              "mae": 26.772621154785156,
+              "delta": 3.786121368408203
+            },
+            "mdww": {
+              "mae": 36.55434799194336,
+              "delta": 5.077086925506592
+            },
+            "mdts": {
+              "mae": 27.120201110839844,
+              "delta": 3.04352068901062
+            }
+          }
+        },
+        {
+          "seed": 303,
+          "sigma": 3.0,
+          "measured_rmse": 3.000000000113528,
+          "vars": {
+            "mwd": {
+              "mae": 26.670190811157227,
+              "delta": 3.6836884021759033
+            },
+            "mdww": {
+              "mae": 36.50670623779297,
+              "delta": 5.029416561126709
+            },
+            "mdts": {
+              "mae": 27.086153030395508,
+              "delta": 3.0094592571258545
+            }
+          }
+        }
+      ],
+      "vars": {
+        "mwd": {
+          "fixed_seed_mean_error_difference": 3.6669643401199243,
+          "mae_cases": [
+            26.517553329467773,
+            26.772621154785156,
+            26.670190811157227
+          ],
+          "delta_cases": [
+            3.531083106994629,
+            3.786121368408203,
+            3.6836884021759033
+          ],
+          "paired_7day": {
+            "mean_difference": 3.6669643401199172,
+            "ci95": [
+              3.3926226703584823,
+              3.9441084010993257
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 3.666964340119918,
+            "ci95": [
+              3.3229932303611585,
+              3.9983208537403705
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        },
+        "mdww": {
+          "fixed_seed_mean_error_difference": 4.975375818348083,
+          "mae_cases": [
+            36.29685592651367,
+            36.55434799194336,
+            36.50670623779297
+          ],
+          "delta_cases": [
+            4.819623947143555,
+            5.077086925506592,
+            5.029416561126709
+          ],
+          "paired_7day": {
+            "mean_difference": 4.975375818348083,
+            "ci95": [
+              4.572000556161865,
+              5.412112639909834
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 4.975375818348084,
+            "ci95": [
+              4.452238996558898,
+              5.512930024811528
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        },
+        "mdts": {
+          "fixed_seed_mean_error_difference": 2.9886259377101454,
+          "mae_cases": [
+            26.989599227905273,
+            27.120201110839844,
+            27.086153030395508
+          ],
+          "delta_cases": [
+            2.9128971099853516,
+            3.04352068901062,
+            3.0094592571258545
+          ],
+          "paired_7day": {
+            "mean_difference": 2.988625937710149,
+            "ci95": [
+              2.7517552181579235,
+              3.230687875550971
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 78,
+            "nboot": 5000,
+            "block_hours": 168,
+            "anchor_issue_idx": 210384,
+            "seed": 2026110406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          },
+          "paired_14day": {
+            "mean_difference": 2.988625937710149,
+            "ci95": [
+              2.6832384747166804,
+              3.284156266357183
+            ],
+            "p_raw_add_one": 0.0003999200159968006,
+            "n": 7314496,
+            "n_blocks": 39,
+            "nboot": 5000,
+            "block_hours": 336,
+            "anchor_issue_idx": 210384,
+            "seed": 2026111406,
+            "min_resolvable_p": 0.0003999200159968006,
+            "p_formula": "min(1,2*(min(count(bootstrap_mean<=0),count(bootstrap_mean>=0))+1)/(B+1))",
+            "weighting": "resampled block error totals divided by resampled valid sample totals"
+          }
+        }
+      }
+    }
+  },
+  "conclusions_tightened": {
+    "addendum_version": "tightened_20261105_per_controller_instruction",
+    "scope_statement": "M5_v7D estimates direction at time t using winds at t, t−24 h and t−72 h. The observation and estimate refer to the same time. This analysis measures sensitivity to input wind error. Forecast wind errors at t+L are outside this analysis, and its changes in MAE are not directly comparable to those of forecasts using perturbed historical winds.",
+    "primary_target": "mwd is primary. mdww and mdts are supplementary and are evaluated using their own validity masks.",
+    "partition_provenance": {
+      "weights_file": "e1_results/v7_weights_main.npz",
+      "generator": "e1_full_v2.py, main fold, BASE_MODE=m3 (default), train 2001–2023, validate in 2024, test from Jan 2025 to Jun 2026.",
+      "evidence": "e1_full_main.json records 2001–2023 training and 2024 validation. The checkpoint v7_weights_main.npz without the _m0 suffix uses analytical M3. The unperturbed replay matches e1_preds_main.npz across 12,992 times and 563 grid points for three variables (maximum circular difference 0.000000°). The baseline mwd MAE is 22.9865, matching e1_full_main.json.",
+      "tail_carry": "Lagged terms carry past context across files in the concatenated series using np.roll. Lagged inputs come from t−24 h and t−72 h. The first 72 rows use the first wind anomaly for initialisation, as in the full-window e1_full_v2 protocol."
+    },
+    "p_reporting": {
+      "true_p": "The nine scenario-variable comparisons include three primary mwd comparisons. The original p of 0.000400 is the smallest resolution of the add-one procedure.",
+      "min_resolvable_p": 0.0003999200159968006,
+      "nboot": 5000,
+      "n_blocks_7day": 78,
+      "n_blocks_14day": 39,
+      "B_eff_note": "All 5,000 bootstrap means have the same sign. Resolution is limited by the add-one adjustment.",
+      "block_boundary_note": "Block index is (absolute hourly index−210384)//168. The mwd mask includes 7,314,496 valid samples across 78 seven-day blocks.",
+      "mwd_multiplicity": "The three mwd perturbation levels form one Holm family: adjusted p=0.0012 (0.0004×3). Supplementary mdww and mdts comparisons are treated separately in the same way."
+    },
+    "removed_claims": [
+      "The statement that M5 and the 6 h pipeline have comparable sensitivity was withdrawn because the assessment windows, targets and sample definitions differ.",
+      "Sensitivity is quantified separately for the two tasks. An earlier implication of equivalence was withdrawn."
+    ],
+    "numbers_unchanged": true
+  }
+}

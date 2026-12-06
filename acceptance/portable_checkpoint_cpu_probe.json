@@ -1,0 +1,177 @@
+{
+  "issue_idx": 210384,
+  "tolerance_deg": 0.001,
+  "device": "cpu",
+  "expected_runs": 3,
+  "passed_runs": 3,
+  "failed": [],
+  "missing": [],
+  "complete": true,
+  "checks": [
+    {
+      "run_key": "short_tx_dlinear_s42",
+      "passed": true,
+      "scores": [
+        {
+          "lead_h": 1,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.048568923245341e-06,
+          "passed": true
+        },
+        {
+          "lead_h": 3,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 7.840408731141224e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 6,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.4710781570670406e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 12,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 3.6884321374941464e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 24,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.630833903476514e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 48,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.4421101219852517e-06,
+          "passed": true
+        },
+        {
+          "lead_h": 72,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 3.1346368878359954e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_key": "short_tx_autoformer_s42",
+      "passed": true,
+      "scores": [
+        {
+          "lead_h": 1,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 2.588727108232547e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 3,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.6403071789738988e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 6,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.642518832056794e-08,
+          "passed": true
+        },
+        {
+          "lead_h": 12,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 3.383838445003562e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 24,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 3.74600860553187e-07,
+          "passed": true
+        },
+        {
+          "lead_h": 48,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 3.430840678220193e-08,
+          "passed": true
+        },
+        {
+          "lead_h": 72,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 2.9617503294332437e-07,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "run_key": "short_tx_timesnet_s42",
+      "passed": true,
+      "scores": [
+        {
+          "lead_h": 1,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 0.0001354699784172908,
+          "passed": true
+        },
+        {
+          "lead_h": 3,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 0.00012502534173197688,
+          "passed": true
+        },
+        {
+          "lead_h": 6,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 7.85053971661398e-05,
+          "passed": true
+        },
+        {
+          "lead_h": 12,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.0828707611487687e-05,
+          "passed": true
+        },
+        {
+          "lead_h": 24,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 1.0008848745357568e-05,
+          "passed": true
+        },
+        {
+          "lead_h": 48,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 7.276257917965268e-05,
+          "passed": true
+        },
+        {
+          "lead_h": 72,
+          "count": 563,
+          "reference_count": 563,
+          "mean_absolute_error_difference_deg": 5.698233951711984e-05,
+          "passed": true
+        }
+      ]
+    }
+  ]
+}

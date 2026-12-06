@@ -1,0 +1,9 @@
+Data source,Region,Variable or product,Period and resolution,Purpose
+ERA5 waves,South China Sea,"Total mean wave direction (mwd), mean wind-wave direction (mdww), mean swell direction (mdts) and significant wave height (swh)","Jan 2001–Jun 2026, hourly, 0.5°","mwd is the target and reference, directional histories are inputs, and swh defines the ocean mask"
+ERA5 winds,South China Sea,10 m wind components u10 and v10,"Jan 2001–Jun 2026, hourly, used at 0.5° model grid points",Time-varying input
+ERA5 waves,Offshore U.S. West Coast,"mwd,mdww,mdts,swh","Jan 2019–Jun 2026, hourly, 0.5°","Regional model fitting, validation and reanalysis reference, with swh used for the ocean mask"
+ERA5 winds,Offshore U.S. West Coast,10 m wind components u10 and v10,"Jan 2019–Jun 2026, hourly, 0.25° source grid",Time-varying input at coincident wave grid points
+In situ Datawell buoys,South China Sea,Instrument mean and spectral peak directions,Three periods in 2026 with half-hourly observations,"Matched comparisons across the three periods, yielding 14 distinct target hours"
+NOAA NDBC buoys,Offshore U.S. West Coast,Quality-controlled wave directions at five stations,"Jan–Jun 2026, matched at valid observation hours",Independent observational evaluation at 14 leads and matching for the ECMWF comparison
+ECMWF IFS operational wave forecasts,Offshore U.S. West Coast,0.25° mean wave direction (mwd),"177 issues at 00 UTC from 1 January to 26 June 2026, at ten leads",Matched with five-station observations and model forecasts at common target times
+GEBCO 2023 elevation and bathymetry grid,Both study regions,Land elevations and ocean depths (m),"2023 edition, 15-arcsecond source grid, mapped by region",Shaded relief from elevation and bathymetry in Figures 1 and 2

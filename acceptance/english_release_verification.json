@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "checked": {
+    ".md": 11,
+    "plain": 3,
+    ".cff": 1,
+    ".py": 132,
+    ".pdf": 1,
+    ".txt": 16,
+    ".json": 51,
+    ".csv": 105,
+    ".png": 21,
+    ".npz": 101,
+    ".npy": 4,
+    ".Autoformer": 2,
+    "release_asset_members": 2139,
+    "regional_month_archive_members": 180
+  },
+  "english_reference_figures": 15,
+  "source_era5_metadata": {
+    "status": "passed",
+    "south_china_sea_netcdf_files": 102,
+    "west_coast_months": 90,
+    "west_coast_netcdf_members": 180
+  },
+  "reproduction_report": {
+    "scope": "Full reported numerical-table verification from frozen evidence and model reference inputs",
+    "quick_checks": "quick_checks.json",
+    "checked_numerical_tables": {
+      "7(a)": 105,
+      "7(b)": 112,
+      "7(d)": 98,
+      "7(c)": 168,
+      "7(e)": 36,
+      "8(a)": 60,
+      "8(b)": 98,
+      "8(c)": 32,
+      "9(a)": 30,
+      "9(b)": 24,
+      "10(a)": 20,
+      "10(b)": 27,
+      "11(a)": 10,
+      "11(b)": 120,
+      "11(c)": 280,
+      "11(d)": 200,
+      "11(e)": 200,
+      "11(f)": 10
+    },
+    "checked_numerical_positions": 1630,
+    "figures": {
+      "regenerated": [
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "versioned_originals": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "complete_reference_figure_sets": "reference_figures/manuscript"
+    },
+    "layout_table_count": 26,
+    "elapsed_seconds": 54.88
+  },
+  "byte_identical_statistical_csvs": 20,
+  "byte_identical_english_figure_outputs": 15
+}

@@ -1,0 +1,289 @@
+{
+  "environment": {
+    "operating_system": "Windows",
+    "python": "3.13.5",
+    "scope": "Independent directory on the control computer with pinned packages"
+  },
+  "default_replay": {
+    "scope": "Full reported numerical-table verification from frozen evidence and model reference inputs",
+    "quick_checks": "quick_checks.json",
+    "checked_numerical_tables": {
+      "7(a)": 105,
+      "7(b)": 112,
+      "7(d)": 98,
+      "7(c)": 168,
+      "7(e)": 36,
+      "8(a)": 60,
+      "8(b)": 98,
+      "8(c)": 32,
+      "9(a)": 30,
+      "9(b)": 24,
+      "10(a)": 20,
+      "10(b)": 27,
+      "11(a)": 10,
+      "11(b)": 120,
+      "11(c)": 280,
+      "11(d)": 200,
+      "11(e)": 200,
+      "11(f)": 10
+    },
+    "checked_numerical_positions": 1630,
+    "figures": {
+      "regenerated": [
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "versioned_originals": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ]
+    },
+    "layout_table_count": 26,
+    "elapsed_seconds": 54.63
+  },
+  "comparisons": {
+    "rows": 2051,
+    "families": {
+      "classical_short": {
+        "comparison_rows": 42,
+        "max_abs_differences": {
+          "point": 7.993605777301127e-15,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "classical_long": {
+        "comparison_rows": 42,
+        "max_abs_differences": {
+          "point": 1.4210854715202004e-14,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "historical_wind": {
+        "comparison_rows": 27,
+        "max_abs_differences": {
+          "point": 0.0,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "long_proposed_vs_residual_70": {
+        "comparison_rows": 210,
+        "max_abs_differences": {
+          "point": 8.243405957841787e-15,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "long_proposed_vs_direct_70": {
+        "comparison_rows": 210,
+        "max_abs_differences": {
+          "point": 8.215650382226158e-15,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "long_residual_vs_direct_70": {
+        "comparison_rows": 210,
+        "max_abs_differences": {
+          "point": 9.769962616701378e-15,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "long_residual_vs_m0_70": {
+        "comparison_rows": 210,
+        "max_abs_differences": {
+          "point": 8.507083926190262e-15,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "long_climatology": {
+        "comparison_rows": 42,
+        "max_abs_differences": {
+          "point": 5.495603971894525e-15,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "west_era5": {
+        "comparison_rows": 42,
+        "max_abs_differences": {
+          "point": 0.0,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "west_buoys": {
+        "comparison_rows": 252,
+        "max_abs_differences": {
+          "point": 0.0,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "west_ecmwf": {
+        "comparison_rows": 360,
+        "max_abs_differences": {
+          "point": 0.0,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "short_frozen_ledger": {
+        "comparison_rows": 231,
+        "max_abs_differences": {
+          "point": 8.215650382226158e-15,
+          "ci": 5.551115123125783e-17,
+          "holm": 0.0,
+          "p": 0.0
+        },
+        "separate_holm_decision_changes": []
+      },
+      "six_hour_components": {
+        "comparison_rows": 12,
+        "max_abs_differences": {
+          "point": 5.091413401991929e-16,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "m5_folds": {
+        "comparison_rows": 12,
+        "max_abs_differences": {
+          "point": 0.0,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "m5_seasons": {
+        "comparison_rows": 6,
+        "max_abs_differences": {
+          "point": 0.0,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "short_legacy_feature_diagnostic": {
+        "comparison_rows": 62,
+        "max_abs_differences": {
+          "point": 7.105427357601002e-15,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "short_proposed_vs_residual": {
+        "comparison_rows": 27,
+        "max_abs_differences": {
+          "point": 9.992007221626409e-16,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "short_residual_vs_persistence": {
+        "comparison_rows": 27,
+        "max_abs_differences": {
+          "point": 9.992007221626409e-16,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      },
+      "short_residual_vs_ar24": {
+        "comparison_rows": 27,
+        "max_abs_differences": {
+          "point": 9.992007221626409e-16,
+          "ci": 0.0,
+          "holm": 0.0,
+          "p": 0.0
+        }
+      }
+    }
+  },
+  "west_cpu_fixture": {
+    "status": "portable_regional_raw_history_replay_passed",
+    "issues": 3,
+    "grid_points_in_each_raw_field": 423,
+    "checked_site_lead_predictions": 210,
+    "max_prediction_delta_deg": 1.5070191409449762e-05,
+    "max_M0_delta_deg": 0.0,
+    "history_hours": 169,
+    "leads": [
+      1,
+      3,
+      6,
+      12,
+      24,
+      48,
+      72,
+      120,
+      168,
+      240,
+      360,
+      540,
+      720,
+      4320
+    ],
+    "beta": 0.8,
+    "labels_or_fitting_accessed": false,
+    "scope": "Raw past-field slice through frozen preprocessing/features and all14 frozen heads; not retraining or monthly-NetCDF ingestion verification."
+  },
+  "west_rebuilt_axis_probe": {
+    "issues": 24,
+    "station_time_lead_configurations": 42,
+    "max_error_deg": 1.5242286053762655e-05
+  },
+  "sha256_exact_era5_arrays": {
+    "south_china_sea": [
+      "feat.npy",
+      "times.npy",
+      "year.npy",
+      "month.npy"
+    ],
+    "us_west_coast": [
+      "feat.npy",
+      "year.npy"
+    ]
+  },
+  "original_ecmwf": {
+    "messages_checked": 1770,
+    "station_values_checked": 8850,
+    "max_circular_difference_deg": 1.5231780707836151e-05,
+    "eccodes_api_version": "2.50.0"
+  },
+  "training_checkpoint_coverage": {
+    "available_deep_learning_runs": 159,
+    "independent_checkpoint_reload_and_sampled_replay_verified": 159,
+    "missing_checkpoints": 0,
+    "all_runs_retrained_in_release_verification": false
+  }
+}

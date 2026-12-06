@@ -1,0 +1,161 @@
+{
+  "source_manuscript_sha256": "3e506c6f744843305b5b8710f7261459b9d3649aa294ef027c8af992b3474bb9",
+  "tables": [
+    {
+      "table": "1",
+      "reference": "reference_tables/Table_1.csv",
+      "rows": 10,
+      "caption": "Table 1. Representative wave studies and their relation to this study"
+    },
+    {
+      "table": "2",
+      "reference": "reference_tables/Table_2.csv",
+      "rows": 9,
+      "caption": "Table 2. Datasets used in this study"
+    },
+    {
+      "table": "3",
+      "reference": "reference_tables/Table_3.csv",
+      "rows": 7,
+      "caption": "Table 3. Wind and wave features, column counts and applications"
+    },
+    {
+      "table": "4(a)",
+      "reference": "reference_tables/Table_4(a).csv",
+      "rows": 7,
+      "caption": "Table 4(a). Shared inputs and model selection for deep-learning baselines"
+    },
+    {
+      "table": "4(b)",
+      "reference": "reference_tables/Table_4(b).csv",
+      "rows": 11,
+      "caption": "Table 4(b). Training settings for the ten deep-learning architectures"
+    },
+    {
+      "table": "5",
+      "reference": "reference_tables/Table_5.csv",
+      "rows": 14,
+      "caption": "Table 5. Evaluation protocols and multiple-comparison families"
+    },
+    {
+      "table": "6",
+      "reference": "reference_tables/Table_6.csv",
+      "rows": 14,
+      "caption": "Table 6. Lead-specific configurations for the South China Sea and offshore U.S. West Coast"
+    },
+    {
+      "table": "7(a)",
+      "reference": "reference_tables/Table_7(a).csv",
+      "rows": 16,
+      "caption": "Table 7(a). Full-window circular MAE (degrees) at 1–72 h, including the fixed-budget deep-learning baselines without architecture-specific tuning"
+    },
+    {
+      "table": "7(b)",
+      "reference": "reference_tables/Table_7(b).csv",
+      "rows": 17,
+      "caption": "Table 7(b). Full-window circular MAE (degrees) at 120 h–180 d, including deep-learning baselines trained to predict residuals from the common M0"
+    },
+    {
+      "table": "7(c)",
+      "reference": "reference_tables/Table_7(c).csv",
+      "rows": 15,
+      "caption": "Table 7(c). Full-window paired differences and 95% intervals (degrees) for the two classical baselines"
+    },
+    {
+      "table": "7(d)",
+      "reference": "reference_tables/Table_7(d).csv",
+      "rows": 15,
+      "caption": "Table 7(d). Circular MAE (degrees) of fixed-budget direct-output deep-learning baselines at 120 h–180 d"
+    },
+    {
+      "table": "7(e)",
+      "reference": "reference_tables/Table_7(e).csv",
+      "rows": 10,
+      "caption": "Table 7(e). Circular MAE (degrees) of South China Sea deep-learning baselines trained to predict persistence residuals at 1, 3 and 6 h"
+    },
+    {
+      "table": "8(a)",
+      "reference": "reference_tables/Table_8(a).csv",
+      "rows": 8,
+      "caption": "Table 8(a). Full-window circular MAE (degrees) of short-lead linear forecasts and feature-group ablations"
+    },
+    {
+      "table": "8(b)",
+      "reference": "reference_tables/Table_8(b).csv",
+      "rows": 8,
+      "caption": "Table 8(b). Long-lead error differences and intervals relative to climatology and the seasonal-only correction"
+    },
+    {
+      "table": "8(c)",
+      "reference": "reference_tables/Table_8(c).csv",
+      "rows": 5,
+      "caption": "Table 8(c). Full-window comparisons of the complete 6 h pipeline with component configurations"
+    },
+    {
+      "table": "9(a)",
+      "reference": "reference_tables/Table_9(a).csv",
+      "rows": 5,
+      "caption": "Table 9(a). Increase in circular MAE (degrees) under three levels of simulated wind error"
+    },
+    {
+      "table": "9(b)",
+      "reference": "reference_tables/Table_9(b).csv",
+      "rows": 4,
+      "caption": "Table 9(b). Linear diagnostic using target-time ERA5 wind and the effect of wind errors on circular MAE (degrees)"
+    },
+    {
+      "table": "10(a)",
+      "reference": "reference_tables/Table_10(a).csv",
+      "rows": 5,
+      "caption": "Table 10(a). Four-fold contemporaneous wind-conditioned estimation and paired 95% intervals"
+    },
+    {
+      "table": "10(b)",
+      "reference": "reference_tables/Table_10(b).csv",
+      "rows": 4,
+      "caption": "Table 10(b). Seasonal error reductions and paired intervals for contemporaneous estimation in the main fold"
+    },
+    {
+      "table": "11(a)",
+      "reference": "reference_tables/Table_11(a).csv",
+      "rows": 6,
+      "caption": "Table 11(a). Five offshore U.S. West Coast stations, matched ECMWF and ERA5 grid points, and great-circle distances"
+    },
+    {
+      "table": "11(b)",
+      "reference": "reference_tables/Table_11(b).csv",
+      "rows": 11,
+      "caption": "Table 11(b). Pooled comparison at ten ECMWF leads for matched samples"
+    },
+    {
+      "table": "11(c)",
+      "reference": "reference_tables/Table_11(c).csv",
+      "rows": 15,
+      "caption": "Table 11(c). Station-level error differences (degrees) against M0, using all valid observations at the five buoys"
+    },
+    {
+      "table": "11(d)",
+      "reference": "reference_tables/Table_11(d).csv",
+      "rows": 11,
+      "caption": "Table 11(d). Station-level error differences (degrees) against ECMWF, using matched operational forecast samples"
+    },
+    {
+      "table": "11(e)",
+      "reference": "reference_tables/Table_11(e).csv",
+      "rows": 11,
+      "caption": "Table 11(e). Station-level error differences (degrees) against M0, using matched operational forecast samples"
+    },
+    {
+      "table": "11(f)",
+      "reference": "reference_tables/Table_11(f).csv",
+      "rows": 3,
+      "caption": "Table 11(f). Descriptive circular MAE (degrees) at 14 target hours for the two South China Sea Datawell buoys"
+    },
+    {
+      "table": "12",
+      "reference": "reference_tables/Table_12.csv",
+      "rows": 45,
+      "caption": "Table 12. Abbreviations and principal notation"
+    }
+  ]
+}

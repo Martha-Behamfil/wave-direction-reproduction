@@ -1,0 +1,45 @@
+Category,Term or symbol,Full name and meaning in this study
+Source product,ERA5,ECMWF's fifth-generation global atmospheric and wave reanalysis.
+Organisation or system,ECMWF / IFS,European Centre for Medium-Range Weather Forecasts / Integrated Forecasting System.
+Baseline,AR(24),Order-24 autoregressive baseline fitted by grid point and lead to sine and cosine components at issue and the 23 preceding hours.
+Source product,CDS / UTC,Copernicus Climate Data Store / Coordinated Universal Time.
+Organisation or system,NOAA / NDBC,National Oceanic and Atmospheric Administration / National Data Buoy Center.
+Topography,GEBCO / WMS,General Bathymetric Chart of the Oceans / Web Map Service.
+Variable,mwd / mdww / mdts,"Total mean wave direction / mean wind-wave direction / mean swell direction, all in degrees."
+Variable,u10 / v10,"Eastward / northward components of the 10 m wind, both in m/s."
+Variable,swh / Hs / Tp,Variable name and common symbol for significant wave height (m) / spectral peak period (s).
+Configuration,M0 / M5,Seasonal climatology indexed by grid point and target time / contemporaneous estimation using current and lagged wind.
+Configuration,h9f,"271 wind and wave history, regional statistics and neighbourhood features used at 1 and 3 h."
+Configuration,M3,"Analytical baseline for contemporaneous estimation combining harmonic direction, a bias correction from the last five training years and a climatological wind correction."
+Configuration,h10m0 / h10m0f,347 short-lead features with directional spatial modes calculated relative to training-period M0. Sampling is described in Table 3.
+Configuration,slow11 / season3,"Eleven slow-varying features containing regional mean wind, annual cycle and intercept / three columns containing only the annual cycle and intercept."
+Method,EOF / PCA,"Empirical Orthogonal Function, describing dominant regional variability / Principal Component Analysis."
+Method,LightGBM / GBM,Light Gradient Boosting Machine / Gradient Boosting Machine. Boosted trees correct residuals of the 6 h linear forecast.
+Method,CNN / SWAN-PINN,Convolutional Neural Network / Simulating WAves Nearshore (SWAN) combined with a physics-informed neural network.
+Baseline,LSTM / BiLSTM / GRU,Long Short-Term Memory / Bidirectional LSTM / Gated Recurrent Unit.
+Baseline,ConvLSTM / TCN / DLinear,Convolutional LSTM / Temporal Convolutional Network / decomposition-based linear model.
+Baseline,Autoformer / TimesNet,Autocorrelation and decomposition Transformer / network that folds a time series into two-dimensional periodic arrays.
+Baseline,PatchTST / iTransformer,Patched time-series Transformer / Transformer that uses the historical embedding of each variable as a token.
+Time,t / t₀ / L / t₀+L,Contemporaneous estimation time / issue time / lead time / forecast target time.
+Time,H1,First half of the calendar year.
+Location and angle,p / θ / θ̂,"Grid-point index / reference wave direction / predicted wave direction, both directions in degrees."
+Angular components,"s / c / d(θ̂, θ)",Sine / cosine of the direction / absolute shortest angular difference between predicted and reference directions.
+Angular operations,wrap / mod / atan2,Wrap an angular difference within half a circle / take the modulo with a 360° period / recover the quadrant-aware angle from sine and cosine components.
+Climatology,"Δd / Δh / σd,σh","Cyclic day-of-year distance (d) / cyclic hour distance (h) / day and hour kernel bandwidths of 10 d and 3 h, respectively."
+Climatology,wᵢ / θbase,Kernel weight for historical sample i / climatological wave direction from the weighted sine and cosine components.
+Wind component,"u′,v′ / uclim,vclim","Anomalies of the two wind components / typical wind components for the given location and time, all in m/s."
+Regression,X / Y / W / λ / I,Input feature matrix / sine and cosine target matrix / regression weights / ridge penalty strength / identity matrix.
+Prediction,δ̂ / r̂ / β,Predicted long-lead angular departure from M0 / residual angle predicted by the 6 h tree model / fraction of the residual added back.
+Metric,Circular MAE / RMSE / MSE,Circular mean absolute error (degrees) / root mean square error / mean square error.
+Metric,ΔMAE,Difference between circular MAEs (degrees). Each table or figure specifies the sign convention. Wind sensitivity uses perturbed minus unperturbed forecasts.
+Statistics,"n,N / B / 95% CI",Number of valid samples / number of temporal block resamples / 95% confidence interval.
+Statistics,p-value / Holm correction,p-value for testing a difference / adjustment based on ordered p-values within a family to control the family-wise error rate.
+Wind sensitivity,σ,Calibrated root mean square wind-vector perturbation (m/s) in the table of statistical families.
+Baseline configuration,Fold-specific M0 / analytical M3,"Fold-specific M0 is estimated independently from that fold's training years. Analytical M3 combines harmonic fitting, a bias table and a climatological wind correction."
+Statistics,Non-empty temporal block / comparison family,Consecutive calendar block containing valid paired records / set of comparisons adjusted together by the Holm procedure.
+Data,ERA5T / GRIB,Near-real-time preliminary ERA5 release / binary interchange format for gridded weather and ocean data.
+Baseline,Persistence / persistence residual,Persistence carries forward the issue-time direction. A persistence-residual model adds a predicted circular departure to that direction.
+Baseline,Direct output / M0-residual output,"Direct forecast of future direction / forecast of an angular departure from target-time climatology, added back to M0."
+Evaluation,Full test window / shared subset,Lead-specific test window ending at the last matchable target time / diagnostic sample selected on common issue-time and grid-point keys.
+Statistics,Matching key / checkpoint,"Issue time, location and lead time used to align comparisons / set of model weights saved during training."
+Statistics,L1 / L2 regularisation,Penalty on the sum of absolute parameter values / sum of squared parameter values.

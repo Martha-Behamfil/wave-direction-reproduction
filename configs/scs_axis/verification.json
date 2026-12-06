@@ -1,0 +1,12 @@
+{
+  "shape": [
+    223376,
+    563,
+    8
+  ],
+  "feat_sha256": "e6da6be1bf93bd0e9a0ac0855de2177b8f36ab57469053f2bc8120658f01d5b0",
+  "hourly_axis_matches": true,
+  "times.npy_sha256": "78f59b933b9e9e1b350e3562907de1eb434622e7ad471b08ee683cc5c3c3ad36",
+  "year.npy_sha256": "d7d9df4421dfaa0832256912faa2016ad8dfb062ff654601b4cb0158bfc01365",
+  "month.npy_sha256": "6ac802eeed67aa1b3423dbc1c601510f0564737a0eb1a85d1bf4e414bc152b05"
+}

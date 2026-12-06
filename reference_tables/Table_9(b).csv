@@ -1,0 +1,4 @@
+Lead time,Historical-wind arm,Idealised target-time wind arm,Difference between arms [95% CI],Increase in circular MAE under 1 / 2 / 3 m/s wind error
+6 h,4.649,4.090,"−0.559 [−0.617, −0.499]",+0.233 / +0.757 / +1.425
+24 h,12.530,9.960,"−2.570 [−2.900, −2.247]",+0.498 / +1.605 / +2.981
+72 h,23.905,16.222,"−7.683 [−9.058, −6.391]",+0.687 / +2.353 / +4.509

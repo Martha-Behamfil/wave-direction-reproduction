@@ -1,0 +1,49 @@
+{
+  "scope": "Full reported numerical-table verification from frozen evidence and model reference inputs",
+  "quick_checks": "quick_checks.json",
+  "checked_numerical_tables": {
+    "7(a)": 105,
+    "7(b)": 112,
+    "7(d)": 98,
+    "7(c)": 168,
+    "7(e)": 36,
+    "8(a)": 60,
+    "8(b)": 98,
+    "8(c)": 32,
+    "9(a)": 30,
+    "9(b)": 24,
+    "10(a)": 20,
+    "10(b)": 27,
+    "11(a)": 10,
+    "11(b)": 120,
+    "11(c)": 280,
+    "11(d)": 200,
+    "11(e)": 200,
+    "11(f)": 10
+  },
+  "checked_numerical_positions": 1630,
+  "figures": {
+    "regenerated": [
+      4,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "versioned_originals": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "complete_reference_figure_sets": "reference_figures/manuscript"
+  },
+  "layout_table_count": 26,
+  "elapsed_seconds": 54.88
+}

@@ -1,0 +1,12 @@
+Data rights and attribution
+
+ECMWF forecast fields: (c) 2026 European Centre for Medium-Range Weather Forecasts (ECMWF). The deposited mwd messages retain the original GRIB2 bytes and full grid. Source: https://www.ecmwf.int/en/forecasts/datasets/open-data
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+
+ERA5: Copernicus Climate Change Service (C3S) Climate Data Store, ERA5 hourly data on single levels, doi:10.24381/cds.adbb2d47. Use the licence and attribution on the provider record.
+
+NOAA National Data Buoy Center: public directional spectra, source station IDs and dates in the catalogue.
+
+GEBCO Compilation Group (2023), GEBCO 2023 Grid, doi:10.5285/f98b053b-0cbc-6c23-e053-6c86abc0af7b.
+
+Datawell observations: the authors' study field records, released under the reproduction terms in LICENSE. Cite the versioned data record and the study.

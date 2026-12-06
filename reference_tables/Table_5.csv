@@ -1,0 +1,14 @@
+Comparison scope,Correction family size,Block length and resampling,Location
+South China Sea short-lead fixed-budget deep-learning baselines,70,"7, 14 and 28 days; 200,000 resamples",Table 7(a) and Figure 8
+South China Sea long-lead direct and residual deep-learning baselines,Four separate families of 70 comparisons,"7, 14 and 28 days; 200,000 resamples","Tables 7(b, d) and Figure 8"
+Classical baselines,14 short-lead and 14 long-lead comparisons,"7, 14 and 28 days; 200,000 resamples",Table 7(c)
+Short-lead comparison with M0 and the complete 6 h pipeline,7 and 4,"7, 14 and 28 days; 200,000 resamples","Tables 8(a, c)"
+Long-lead comparisons with M0 and seasonal-only correction,14,"7, 14 and 28 days; 200,000 resamples",Table 8(b) and Figure 9
+Sensitivity to errors in historical wind,9,"7, 14 and 28 days; 200,000 resamples",Table 9(a) and Figure 10
+Contemporaneous wind and idealised target-time wind diagnostics,Descriptive,"Point estimates for contemporaneous wind and 7-day blocks with 5,000 resamples for target-time wind",Table 9
+Four-fold and seasonal contemporaneous estimation,4 and 3,"7-, 14- and 28-day blocks for the four folds, 7- and 14-day blocks for seasons, and 200,000 resamples",Table 10 and Figures 11 and 12
+ERA5 reference off the U.S. West Coast,14,"7, 14 and 28 days; 200,000 resamples",Figure 13
+"Full five-station sample, including the pooled group",84,"7, 14 and 28 days; 200,000 resamples",Table 11(c) and Figure 14
+"Matched ECMWF sample, including the pooled group",120,"7, 14 and 28 days; 200,000 resamples","Tables 11(b, d, e) and Figure 15"
+Short in situ windows in the South China Sea,Descriptive,"14 target hours, with point estimates reported",Table 11(f)
+South China Sea short-lead persistence residuals,"Nine comparisons each with the proposed method, persistence and AR(24)","7, 14 and 28 days; 200,000 resamples",Table 7(e) and Section 5.1

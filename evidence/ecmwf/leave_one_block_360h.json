@@ -1,0 +1,25 @@
+{
+  "point_deg": -5.104932717573625,
+  "pairs": 741,
+  "leave_one_block": {
+    "7": {
+      "nonempty_blocks": 24,
+      "min_deg": -5.584280387066465,
+      "max_deg": -4.256080090991312,
+      "remaining_same_sign": true
+    },
+    "14": {
+      "nonempty_blocks": 12,
+      "min_deg": -5.994491560340133,
+      "max_deg": -4.184041669775567,
+      "remaining_same_sign": true
+    },
+    "28": {
+      "nonempty_blocks": 6,
+      "min_deg": -6.144558337549286,
+      "max_deg": -4.177861191324993,
+      "remaining_same_sign": true
+    }
+  },
+  "summary": "Leave-one-block-out results diagnose the direction of the effect only."
+}

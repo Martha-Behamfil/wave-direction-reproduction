@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these materials, please cite the article and this repository version."
+title: "Research materials for Multi-lead-time wave-direction estimation and forecasting using seasonal priors and spatiotemporal information"
+type: software
+version: 2.1.0
+date-released: 2026-12-05
+authors:
+  - family-names: Fu
+    given-names: Chenyang
+  - family-names: Hua
+    given-names: Xia
+  - family-names: Guo
+    given-names: Wei
+  - family-names: Cui
+    given-names: Xiaopeng
+  - family-names: Shan
+    given-names: Nanliang
+  - family-names: Yang
+    given-names: Quanshun

@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+output/
+data/raw/
+data/ecmwf/mwd_grib2/
+model_assets/checkpoints/
+local_inputs/
+release-assets/
+*.part
+.DS_Store

@@ -1,0 +1,7 @@
+dataset,access,link_or_path,study_period,content
+ERA5 hourly single levels - South China Sea,official download,https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download,2001-01 through 2026-06,"Hourly waves at 0.5 degrees (mwd, mdww, mdts, swh) and 10 m winds at 0.25 degrees (u10, v10)."
+ERA5 hourly single levels - offshore U.S. West Coast,official download,https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=download,2019-01 through 2026-06,The same four wave variables and two wind components. Winds are sampled at coincident wave-grid positions.
+NDBC offshore station directional spectra,official source + frozen observed inputs,https://www.ndbc.noaa.gov/data/historical/,2026-01-01 through 2026-06-30 UTC,"46013, 46042, 46059, 46025, 46026; swden, swdir, swr1. Exact hourly analysis observations included."
+Datawell South China Sea,in this deposit,data/datawell/README.md,"25 Jan, 3 Apr and 5 Apr 2026","14 matched target hours, source spectra and summaries, five April displacement histories and QC records."
+ECMWF IFS operational wave forecasts,study-period GRIB2 in this deposit; provider information,https://www.ecmwf.int/en/forecasts/datasets/open-data,"177 available 00 UTC issues, Jan-Jun 2026","1,770 original 0.25-degree mwd messages; ten published leads. File inventory and buoy matching keys included."
+GEBCO 2023 grid,official download,https://www.gebco.net/data-products/gridded-bathymetry-data/gebco2023-grid,2023 release,"Elevation and bathymetry, in metres, used to draw Figures 1 and 2."

@@ -1,0 +1,65 @@
+{
+  "scope": "Full reported numerical-table verification from frozen evidence and model reference inputs",
+  "quick_checks": "quick_checks.json",
+  "checked_numerical_tables": {
+    "7(a)": 105,
+    "7(b)": 112,
+    "7(d)": 98,
+    "7(c)": 168,
+    "7(e)": 36,
+    "8(a)": 60,
+    "8(b)": 98,
+    "8(c)": 32,
+    "9(a)": 30,
+    "9(b)": 24,
+    "10(a)": 20,
+    "10(b)": 27,
+    "11(a)": 10,
+    "11(b)": 120,
+    "11(c)": 280,
+    "11(d)": 200,
+    "11(e)": 200,
+    "11(f)": 10
+  },
+  "checked_numerical_positions": 1630,
+  "figures": {
+    "regenerated": [
+      4,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "versioned_originals": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7
+    ],
+    "complete_reference_figure_sets": "reference_figures/manuscript"
+  },
+  "layout_table_count": 26,
+  "axes": {
+    "scs": {
+      "feat.npy": "e6da6be1bf93bd0e9a0ac0855de2177b8f36ab57469053f2bc8120658f01d5b0",
+      "times.npy": "78f59b933b9e9e1b350e3562907de1eb434622e7ad471b08ee683cc5c3c3ad36",
+      "year.npy": "d7d9df4421dfaa0832256912faa2016ad8dfb062ff654601b4cb0158bfc01365",
+      "month.npy": "6ac802eeed67aa1b3423dbc1c601510f0564737a0eb1a85d1bf4e414bc152b05"
+    },
+    "west": {
+      "feat.npy": "d9fe334c39792d98978d2a2d3833fe3597f1b11999ce48aa80fb12590decfdc7",
+      "year.npy": "cdf1cbb36f77489291f8b5eaa90a45782de9a49c73191dec355d87928d24ab8c"
+    }
+  },
+  "west_raw_axis_probe": {
+    "station_time_lead_configurations": 42,
+    "max_error_deg": 1.5242286053762655e-05
+  },
+  "elapsed_seconds": 293.87
+}
