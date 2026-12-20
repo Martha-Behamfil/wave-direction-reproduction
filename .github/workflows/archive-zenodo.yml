@@ -3,11 +3,11 @@ name: Zenodo transfer v3.0.0
   workflow_dispatch:
     inputs:
       mode:
-        description: "One South China Sea file, all missing files, or verification only"
+        description: "Overnight parallel upload, single test, serial upload or verification"
         required: true
         type: choice
-        default: test-one
-        options: [test-one, finish-all, verify-only]
+        default: overnight
+        options: [overnight, test-one, finish-all, verify-only]
       draft_id:
         description: "Numeric Zenodo draft ID (digits after zenodo.)"
         required: true
@@ -15,21 +15,28 @@ name: Zenodo transfer v3.0.0
 
 permissions: {}
 concurrency:
-  group: zenodo-v3-transfer
+  group: zenodo-v3-batch
   cancel-in-progress: false
 
 jobs:
   transfer:
     if: github.repository == 'Martha-Behamfil/wave-direction-reproduction' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 300
-    steps:
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        asset: ${{ fromJSON(inputs.mode == 'overnight' && '["SCS-01","SCS-02","SCS-03","SCS-04","SCS-05","ECMWF","West-Coast"]' || '["manual"]') }}
+    steps: &upload_steps
       - name: Verify draft and transfer missing v3.0.0 assets
         shell: bash
         env:
           ZENODO_TOKEN: ${{ secrets.ZENODO_UPLOAD_TOKEN }}
           DRAFT: ${{ inputs.draft_id }}
           MODE: ${{ inputs.mode }}
+          ASSET: ${{ matrix.asset }}
+          PHASE: ${{ github.job }}
         run: |
           python3 -I -u - <<'PY'
           """Manual transfer. No checkout, untrusted code, publication or deletion."""
@@ -43,7 +50,7 @@ jobs:
           TOKEN = os.environ.pop("ZENODO_TOKEN", "").strip()
           if not TOKEN or not re.fullmatch(r"[A-Za-z0-9._~+/=-]+", TOKEN):
               raise SystemExit("Set the repository Actions secret ZENODO_UPLOAD_TOKEN first.")
-          if MODE not in ("test-one", "finish-all", "verify-only"):
+          if MODE not in ("test-one", "finish-all", "verify-only", "overnight"):
               raise SystemExit("Unknown mode.")
           if hashlib.sha256(DRAFT.encode()).hexdigest() != "7c8e6378fd70e2e00e157e0d2bd8151423462cfd2e6a7586ad665e392a1aa832":
               raise SystemExit("Wrong draft ID. No transfer started.")
@@ -222,9 +229,35 @@ jobs:
                               return
                   raise SystemExit("Transfer not confirmed. Re-run to skip verified files.")
 
+          SLOTS = dict(zip(["SCS-01","SCS-02","SCS-03","SCS-04","SCS-05","ECMWF","West-Coast"], TARGETS))
+
+          def wait_for_trial():
+              # The original manual test owns SCS-01 until it finishes.
+              url = "https://api.github.com/repos/Martha-Behamfil/wave-direction-reproduction/actions/runs/50640975517"
+              while TARGETS[0] not in snapshot()[1]:
+                  try:
+                      with req.urlopen(req.Request(url, headers={"User-Agent": UA}), timeout=30) as reply:
+                          status = json.load(reply)
+                      if status.get("id") == 50640975517 and status.get("status") == "completed":
+                          return
+                  except (OSError, ValueError, http.client.HTTPException):
+                      pass
+                  print("Waiting for the original SCS-01 trial. No competing upload.")
+                  time.sleep(120)
+
           def main():
               _, good, pending = snapshot()
               print(f"Initial: {len(good)}/14 verified. Mode: {MODE}.")
+              asset = os.environ.get("ASSET")
+              target = None
+              if MODE == "overnight" and asset != "final-check":
+                  target = SLOTS[asset]
+                  if target == TARGETS[0] and target not in good:
+                      wait_for_trial()
+                  if target == TARGETS[-1] and target not in good and os.environ.get("PHASE") == "transfer":
+                      print("Allow four minutes for local uploader handover.")
+                      time.sleep(240)
+                  transfer(target)
               if MODE == "test-one":
                   transfer(TARGETS[0])
               if MODE == "finish-all":
@@ -238,6 +271,10 @@ jobs:
                       state = "Verified" if name in good else "Pending" if name in pending else "Missing"
                       print(f"- {state} · {name}", file=summary)
                   print("\nDraft only. No publication or deletion.", file=summary)
+              if target is not None:
+                  if target not in good:
+                      raise SystemExit(f"Not yet verified: {target}.")
+                  return
               if MODE != "test-one" and len(good) != 14:
                   raise SystemExit("Incomplete draft.")
               if MODE == "test-one" and TARGETS[0] not in good:
@@ -245,3 +282,26 @@ jobs:
 
           main()
           PY
+
+  retry:
+    needs: transfer
+    if: ${{ !cancelled() && inputs.mode == 'overnight' && github.repository == 'Martha-Behamfil/wave-direction-reproduction' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        asset: ["SCS-01","SCS-02","SCS-03","SCS-04","SCS-05","ECMWF","West-Coast"]
+    steps: *upload_steps
+
+  verify:
+    name: Verify all 14 files
+    needs: retry
+    if: ${{ !cancelled() && inputs.mode == 'overnight' && github.repository == 'Martha-Behamfil/wave-direction-reproduction' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        asset: [final-check]
+    steps: *upload_steps
