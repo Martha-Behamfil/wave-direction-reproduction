@@ -1,0 +1,7 @@
+Name,Contents and number of columns,Training sampling,Application
+h9f,"271 columns covering wind anomalies, histories of three wave directions, neighbourhood and regional averages, and wind–wave interaction terms.",Every available hour,"1,3 h"
+h10m0,"347 columns. Adds 32 large-scale spatial-mode coefficients, 32 neighbourhood samples in eight directions and 12 directional history terms at 96, 120 and 168 h to h9. The spatial modes use directions relative to M0 at the corresponding historical times.",12 h sampling in both regions,"12,72 h"
+h10m0f,Same 347 columns and use of M0 as h10m0.,Every 12 h in the South China Sea and every hour off the U.S. West Coast,"6,24,48 h"
+slow11,"11 columns. Eight summaries of regional mean u and v comprise 24, 72 and 168 h means and the difference between the 24 and 168 h means. Two columns encode the annual cycle at issue and one is the intercept.",Long-lead training protocol,120 h–180 d
+6 h residual features,"351 columns: 347 h10 columns, two sine/cosine components of the linear forecast and two normalised coordinate columns.",6 h residual training protocol,6 h residual correction
+season3,Three columns: two annual-cycle features at issue and an intercept.,Long-lead protocol,Long-lead seasonal comparison

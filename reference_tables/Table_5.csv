@@ -10,5 +10,7 @@ Four-fold and seasonal contemporaneous estimation,4 and 3,"7-, 14- and 28-day bl
 ERA5 reference off the U.S. West Coast,14,"7, 14 and 28 days; 200,000 resamples",Figure 13
 "Full five-station sample, including the pooled group",84,"7, 14 and 28 days; 200,000 resamples",Table 11(c) and Figure 14
 "Matched ECMWF sample, including the pooled group",120,"7, 14 and 28 days; 200,000 resamples","Tables 11(b, d, e) and Figure 15"
-Short in situ windows in the South China Sea,Descriptive,"14 target hours, with point estimates reported",Table 11(f)
-South China Sea short-lead persistence residuals,"Nine comparisons each with the proposed method, persistence and AR(24)","7, 14 and 28 days; 200,000 resamples",Table 7(e) and Section 5.1
+South China Sea field check,Descriptive,"Three windows, 14 hours, omission and whole-window resampling","Table 11(f,g)"
+Proposed versus final persistence residuals,7 architectures x 3 leads,"7, 14 and 28 days, 200000 resamples",Table 7(e) and Fig. 8(a)
+Prior fitting period and training budget,Two separate families of 21,"7, 14 and 28 days, 200000 resamples",Table 7(g)
+Long-lead penalty sensitivity,"7 per contrast per region, 42 for buoy comparisons","7, 14 and 28 days, 200000 resamples",Section 5.4.1

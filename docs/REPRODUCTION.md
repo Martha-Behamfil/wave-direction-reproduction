@@ -1,5 +1,71 @@
 # Execution guide
 
+## Current release
+
+Use **Python 3.13.5** at the extracted source root. Activate one environment per workflow. Install the CPU requirements as described in the [README](../README.md). Run commands without Python optimisation so that numerical assertions remain active.
+
+```sh
+python -X utf8 reproduce.py --assets ../release-assets --rebuild-axes
+```
+
+The nine archives are checked against `data/release_assets.json` and installed into their registered paths. The source-only alternative is `python -X utf8 reproduce.py`. The option `--quick` runs manifest and selected point checks. Numerical figures use 300 dpi by default. The full output structure and the precision of the comparisons are described in [VERIFICATION.md](VERIFICATION.md).
+
+### Replay from fitted weights
+
+For GPU execution add `python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128`. For CPU use `python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu`. Run these checks after installing the assets.
+
+```sh
+python -X utf8 revision3/replay.py --device cpu
+python -X utf8 examples/dl_checkpoint_replay/verify_portable_checkpoints.py --weights-zip ../release-assets/verified-dl-checkpoints.zip --device cpu
+```
+
+Use `--device cuda` for GPU inference. The R1 check also runs the CPU reference and disables TF32 for CUDA inference. The command saves reports in `output/checkpoint_replay/`. Use `three_lead_pass` for the 1, 3 and 6 h model checks. The optional `--strict-all` flag applies the acceptance rule to every output and historical comparison. See [verification criteria](VERIFICATION.md).
+
+### Start a new short-lead fit
+
+Run the following from the root after rebuilding the axes. Choose a new output directory for each invocation. The first example uses two training batches and a small validation subset. The second starts a full run.
+
+```sh
+python -X utf8 revision3/training/train.py --arch gru --seed 42 --protocol early --smoke --out output/smoke-gru42
+python -X utf8 revision3/training/train.py --arch gru --seed 42 --protocol early --out output/fit-gru42
+```
+
+After installing the assets and rebuilding the South China Sea axis, check a stored model on the first and last issue of each study lead. Use the second command after the full training example to evaluate a new model on every eligible issue.
+
+```sh
+python -X utf8 revision3/training/evaluate.py --checkpoint revision3/R4/weights/gru__s42/best.pt --probe --out output/gru-probe
+python -X utf8 revision3/training/evaluate.py --checkpoint output/fit-gru42/best.pt --out output/gru-full
+```
+
+Keep `validation.json` next to a newly trained checkpoint. A smoke-test checkpoint requires `--probe`. Omit this flag for a full evaluation of a study checkpoint. This script constructs features on demand unless given a base cache. The endpoint checks and fitting tests are recorded in [the probe results](../acceptance/revision3_fit_probes.json).
+
+Options for `--arch` are `gru`, `itrans`, `tcn`, `bilstm`, `dlinear`, `lstm` and `patchtst`. Use seeds 42, 43 and 44 separately. The default axis is `output/axes/scs`. Pass `--axis` if the output location differs. Features are constructed on demand unless a compatible base h10 cache is provided with `--cache`. Optional cache construction is described below.
+
+- `five-year` uses the five-year seasonal reference for 16,000 steps.
+- `matched` uses the 2001–2023 reference for 16,000 steps.
+- `early` uses the 2001–2023 reference with a 32,000-step ceiling. Validation occurs every 250 steps. At step 16,000 the patience clock starts with the lowest score so far. It resets when the cumulative decrease from the current anchor reaches 0.001 degrees. After 4,000 steps without a reset training stops. Selection always retains the minimum score, including smaller improvements.
+
+The script saves `validation.json` and `best.pt` and checks the selected checkpoint by reloading it. It starts a new fit. The study used nine resumed runs and twelve restarts. Table 7(g) measures the extension effect against the first 16,000 steps of the same trajectory, including for TCN. To check the published full-window metrics use `reproduce.py`, which retains the archived keys and predictions. Device kernels, restart behaviour and feature arithmetic can affect fresh trajectories.
+
+### Training devices and input provenance
+
+The smoke test defaults to CPU. Full training uses CUDA when available. To select a device, pass `--device cpu` or `--device cuda`. On Windows, CUDA runs use native PyTorch recurrent operations for GRU, LSTM and BiLSTM. Use `--native-rnn` on other systems to select that backend. The study used default CUDA settings with cuDNN TF32 enabled, matrix multiplication TF32 disabled and deterministic algorithms disabled.
+
+The default training route computes features on demand. The full-period M0 table is in `revision3/models/scs/m0_table.npz`. The 24 replacement features occupy zero-based columns 279 to 302. The stored job cache signature and the overlay provenance signature identify different historical records. Their equivalence is unconfirmed. Neither identifier is required for the on-demand route. The optional [cache builder](../code/dl_short_residual/build_cache.py) generates its signature as the SHA-256 of the sorted-key JSON representation of its source digests. Use only blocks produced together by that builder and their own config.json.
+
+### Four-fold validation
+
+For an independent M5 calculation, set `ERA5_DATA` to the installed `data/raw/era5_scs` directory, which contains WAVES and WIND. Run `python -X utf8 code/m5_four_folds/C3_replay_m0_fixed.py f1`, then repeat with f2, f3 and main. Read the M0/D/mwd entry in val_selection from each fold's JSON file under m5_results. Compare the half-year and candidate means with [the supporting CSV](../revision3/reference/m5_validation_by_half.csv). These are separate from the pooled test errors.
+
+### External forecast messages
+
+Use a separate Python 3.12 environment with the native ecCodes library and `requirements-grib.txt`. After asset installation, run `python -X utf8 code/regional/verify_ecmwf_grib.py`. This checks 1,770 archived messages at five stations. See [DATA_ACCESS.md](DATA_ACCESS.md) for provider routes.
+
+## Base workflows and historical research entry points
+
+The following task-specific references describe the earlier experiments retained in this release. Use the commands above for the revised seven-architecture comparisons.
+
+
 Use a fresh work directory for generated arrays, checkpoints and model selection. The fast checks need no training data. For training, use the data layouts in `DATA_ACCESS.md`. Paths below refer to the extracted archive root. Set the stated variables in the shell before executing a training route. The reported comparisons use frozen validation keys where specified; keep test-period evidence out of fitting and selection.
 
 | Workflow | Entry points and inputs |

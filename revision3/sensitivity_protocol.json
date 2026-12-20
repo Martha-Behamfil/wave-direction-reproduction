@@ -1,0 +1,57 @@
+{
+  "scope": "R1-M2 paired diagnostic. Original models unchanged.",
+  "leads": [
+    120,
+    168,
+    240,
+    360,
+    540,
+    720,
+    4320
+  ],
+  "training_end_exclusive": {
+    "scs": 201600,
+    "west": 43824
+  },
+  "validation_end_exclusive": {
+    "scs": 210384,
+    "west": 52608
+  },
+  "grid": [
+    0.25,
+    0.5,
+    2,
+    10,
+    50,
+    200,
+    1000,
+    5000
+  ],
+  "exception": "South China Sea 4320h lacks 0.25; do not impute. Regional pooled search intersects the seven original grids.",
+  "fixed_lambda": 50,
+  "common_selection": "minimise unweighted average of seven 2024 leadwise circular MAEs over common candidates; break ties by original order; no test-based changes",
+  "external_validation_only": [
+    0.025,
+    50000
+  ],
+  "test_arms": [
+    "original",
+    "common",
+    "fixed50"
+  ],
+  "comparisons": [
+    "common-original",
+    "fixed50-original",
+    "common-M0",
+    "fixed50-M0"
+  ],
+  "statistic": "paired mean difference, degrees; for each reference comparison, adjust over seven leads per region, station comparisons over all six groupings x seven leads, independently for each block length. Identical predictions have zero change and p=1.",
+  "days": [
+    7,
+    14,
+    28
+  ],
+  "B": 200000,
+  "seed": 20261216,
+  "training_policy": "No test labels during fitting or model selection. Fixed50 is a diagnostic only. No post-hoc switching."
+}

@@ -43,3 +43,8 @@ Baseline,Direct output / M0-residual output,"Direct forecast of future direction
 Evaluation,Full test window / shared subset,Lead-specific test window ending at the last matchable target time / diagnostic sample selected on common issue-time and grid-point keys.
 Statistics,Matching key / checkpoint,"Issue time, location and lead time used to align comparisons / set of model weights saved during training."
 Statistics,L1 / L2 regularisation,Penalty on the sum of absolute parameter values / sum of squared parameter values.
+Statistics,Block,"Consecutive 7, 14 or 28 days in the evaluation calendar."
+Statistics,Non-empty block,A time block with at least one valid pair.
+Statistics,SD,Standard deviation across resampled estimates.
+Statistics,†,Few non-empty blocks. Interpret the June estimate descriptively.
+Training,Best / stop,Step with lowest validation score and actual stopping step.

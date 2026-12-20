@@ -1,0 +1,3 @@
+Lead,Reference,Pairs,Difference (deg),7 days p (blocks),14 days p (blocks),28 days p (blocks)
+360 h,ECMWF,741,−5.10,0.06853 (24),0.03939 (12),0.01606 (6)
+540 h,M0,"19,211",+0.42,0.00238 (26),0.00204 (13),0.01100 (7)

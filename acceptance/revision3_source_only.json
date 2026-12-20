@@ -1,0 +1,82 @@
+{
+  "context": "Preparation system, source-only route.",
+  "command": "python -X utf8 reproduce.py",
+  "measurements": {
+    "returncode": 0,
+    "seconds": 65.76,
+    "peak_sampled_rss_bytes": 618930176,
+    "sample_interval_s": 0.2
+  },
+  "report": {
+    "scope": "Statistical replay, figure generation and revision 3 checks",
+    "quick_checks": "quick_checks.json",
+    "base_checked_numerical_tables": {
+      "7(a)": 105,
+      "7(b)": 112,
+      "7(d)": 98,
+      "7(c)": 168,
+      "7(e)": 36,
+      "8(a)": 60,
+      "8(b)": 98,
+      "8(c)": 32,
+      "9(a)": 30,
+      "9(b)": 24,
+      "10(a)": 20,
+      "10(b)": 27,
+      "11(a)": 10,
+      "11(b)": 120,
+      "11(c)": 280,
+      "11(d)": 200,
+      "11(e)": 200,
+      "11(f)": 10
+    },
+    "base_checked_numerical_positions": 1630,
+    "figures": {
+      "regenerated": [
+        4,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "versioned_originals": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "complete_reference_figure_sets": "reference_figures/manuscript",
+      "additional_panels": [
+        "Fig08_training.png",
+        "Fig14_validation.png"
+      ]
+    },
+    "layout_table_count": 34,
+    "revision3_stages": [
+      "short",
+      "field",
+      "paper",
+      "plots"
+    ],
+    "revision3_tables": {
+      "comparisons": {
+        "6(b)": 42,
+        "7(e)": 84,
+        "7(f)": 42,
+        "7(g)": 42,
+        "10(c)": 84,
+        "10(d)": 16,
+        "11(b)_continued": 24,
+        "11(g)": 70
+      },
+      "source_long": "reference"
+    },
+    "elapsed_seconds": 65.59
+  }
+}

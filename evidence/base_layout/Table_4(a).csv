@@ -1,0 +1,7 @@
+Item,Shared settings,Differences between groups
+Historical series,168 time steps × 12 columns. Auxiliary inputs include wave direction at issue.,Spatial ConvLSTM uses an hourly 7 × 7 ocean neighbourhood and mask
+Auxiliary and target-time inputs,"358 auxiliary features and a 16-dimensional grid embedding, with lead-specific M0 and cyclic encoding of the target date",Both long-lead output heads share the inputs. Target conditioning uses four features per lead.
+Steps and optimisation,"Adam, fixed seeds 42, 43 and 44, validation every 250 steps","8,000 steps for the fixed short- and long-lead runs and 16,000 for the persistence-residual runs"
+Fixed-budget short-lead runs,"256 shared keys in 2024, using joint sine/cosine MSE across seven leads",Fixed-budget reference configuration
+Two long-lead output heads,"4,096 shared keys in 2024, using circular MAE averaged equally across leads in the group",The direct head predicts direction and the residual head predicts angular departures from the shared M0
+Short-lead persistence-residual runs,"4,096 keys from 2024, with equal weighting of circular MAE at 1, 3 and 6 h",Three architectures predicting angular departures from the issue-time wave direction

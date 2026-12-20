@@ -1,0 +1,88 @@
+{
+  "tolerance_deg": 0.0001,
+  "torch": "2.11.0+cu128",
+  "python": "3.13.5",
+  "runs": {
+    "cpu": {
+      "R1": {
+        "device": "cpu",
+        "strict_exit_code": 1,
+        "rows": 12,
+        "three_lead_pass": 12,
+        "all_output_pass": 11
+      },
+      "R2": {
+        "device": "cpu",
+        "strict_exit_code": 1,
+        "rows": 9,
+        "three_lead_pass": null,
+        "all_output_pass": 5
+      },
+      "R3": {
+        "device": "cpu",
+        "strict_exit_code": 1,
+        "rows": 21,
+        "three_lead_pass": 21,
+        "all_output_pass": 8
+      },
+      "R4": {
+        "device": "cpu",
+        "strict_exit_code": 3,
+        "rows": 32,
+        "three_lead_pass": 32,
+        "all_output_pass": 14
+      }
+    },
+    "cuda": {
+      "R1": {
+        "device": "cpu",
+        "strict_exit_code": 1,
+        "rows": 12,
+        "three_lead_pass": 12,
+        "all_output_pass": 11,
+        "cuda_transfer": {
+          "three_lead_points_pass": true,
+          "device": "NVIDIA GeForce RTX 5060 Ti",
+          "torch": "2.11.0+cu128",
+          "tf32": false,
+          "precision": "float32 forward, float64 angular decoding",
+          "transfer_tolerance_deg": 1e-05,
+          "three_lead_mae_passes": 36,
+          "max_mae_gap_deg": 6.245736252630252e-07,
+          "point_tolerance_deg": 0.0001,
+          "all_points_pass": false,
+          "max_point_gap_per_lead": {
+            "1": 2.193663289062897e-05,
+            "3": 4.4266692498240445e-05,
+            "6": 8.044276376040216e-05,
+            "12": 0.0010156904801874589,
+            "24": 0.00022720612238913418,
+            "48": 0.0004764701676265304,
+            "72": 0.00021321481150948784
+          }
+        }
+      },
+      "R2": {
+        "device": "cuda",
+        "strict_exit_code": 1,
+        "rows": 9,
+        "three_lead_pass": null,
+        "all_output_pass": 0
+      },
+      "R3": {
+        "device": "cuda",
+        "strict_exit_code": 0,
+        "rows": 21,
+        "three_lead_pass": 21,
+        "all_output_pass": 21
+      },
+      "R4": {
+        "device": "cuda",
+        "strict_exit_code": 0,
+        "rows": 32,
+        "three_lead_pass": 32,
+        "all_output_pass": 32
+      }
+    }
+  }
+}

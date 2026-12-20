@@ -24,6 +24,7 @@ def group(name):
         return "ecmwf"
     if name.startswith("verified-dl-checkpoints."):
         return "checkpoints"
+    if name=="revision3-checkpoints.zip":return "revision3"
     raise ValueError(name)
 
 
@@ -67,7 +68,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--assets",type=Path,default=ROOT.parent/"release-assets")
     p.add_argument("--output",type=Path,default=ROOT)
-    groups=("scs","west","ecmwf","checkpoints")
+    groups=("scs","west","ecmwf","checkpoints","revision3")
     p.add_argument("--groups",nargs="+",choices=groups,default=groups)
     args=p.parse_args()
     install(args.assets,args.output,args.groups)

@@ -1,0 +1,4 @@
+region,family,lead_h,architecture,block_days,draws,holm_p_main,holm_p_alternative
+South China Sea,long_proposed_vs_direct_70,540,DLinear,14,200000,0.04660976695116524,0.05014974925125374
+South China Sea,long_residual_vs_direct_70,540,GRU,14,200000,0.04552977235113825,0.055389723051384746
+South China Sea,new_minus_old,3,BiLSTM,7,200000,0.04894475527622362,0.05063474682626587

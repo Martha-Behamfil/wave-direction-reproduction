@@ -1,0 +1,10 @@
+record_id,utc,old_field_value,corrected_Tp_s,source
+R008,2026-01-25T01:00,1.4951E+0,8.0,"halfhour_qc.csv, Tp"
+R010,2026-01-25T02:00,1.2740E+0,9.09,"halfhour_qc.csv, Tp"
+R012,2026-01-25T03:00,1.7198E+0,8.7,"halfhour_qc.csv, Tp"
+R014,2026-01-25T04:00,1.7371E+0,8.33,"halfhour_qc.csv, Tp"
+R016,2026-01-25T05:00,1.3528E+0,8.7,"halfhour_qc.csv, Tp"
+R018,2026-01-25T06:00,1.3394E+0,7.41,"halfhour_qc.csv, Tp"
+R020,2026-01-25T07:00,1.4151E+0,8.7,"halfhour_qc.csv, Tp"
+R022,2026-01-25T08:00,1.0276E+0,8.33,"halfhour_qc.csv, Tp"
+R024,2026-01-25T09:00,1.7900E+0,8.33,"halfhour_qc.csv, Tp"

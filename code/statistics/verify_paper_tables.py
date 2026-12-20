@@ -23,7 +23,7 @@ def records(path):
 
 
 def journal_table(tag):
-    with (ROOT/"reference_tables"/f"Table_{tag}.csv").open(encoding="utf-8",newline="") as f:
+    with (ROOT/"evidence/base_layout"/f"Table_{tag}.csv").open(encoding="utf-8",newline="") as f:
         return list(csv.reader(f))
 
 

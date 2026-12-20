@@ -10661,6 +10661,343 @@
           "sha256": "237086017188c78d6d9ddc002fe47a0903a755e2bedbab18fb9798f49b81a92e"
         }
       ]
+    },
+    {
+      "name": "revision3-checkpoints.zip",
+      "bytes": 286628439,
+      "sha256": "d55b3c9a02246a7c50ea454386924ab3871cee2168f04a6c6a7a4804be31dec5",
+      "files": [
+        {
+          "path": "revision3/R1/weights/bilstm__s42/best.pt",
+          "bytes": 2613965,
+          "sha256": "38678ae2c945b681b31d0d93ab37a64dea6243e880e026657aaa62768d5c77e2"
+        },
+        {
+          "path": "revision3/R1/weights/bilstm__s43/best.pt",
+          "bytes": 2613965,
+          "sha256": "88fdb4ede48b284b6c3465af1f6e4738264202cf4bcec052044cd473f0422a5e"
+        },
+        {
+          "path": "revision3/R1/weights/bilstm__s44/best.pt",
+          "bytes": 2613965,
+          "sha256": "c3839683736ece2ce929f3a034362aa1176e7449a56f675753c8cd1e6b7d007e"
+        },
+        {
+          "path": "revision3/R1/weights/gru__s42/best.pt",
+          "bytes": 999373,
+          "sha256": "030d72e991a941f3fb85d46107b388fa866f3b334a53555c77d2229a3084176b"
+        },
+        {
+          "path": "revision3/R1/weights/gru__s43/best.pt",
+          "bytes": 999373,
+          "sha256": "f6bd581d13ddb52368d7f07c78a6170b98ed2bbc372577475cdbfaa708c362cc"
+        },
+        {
+          "path": "revision3/R1/weights/gru__s44/best.pt",
+          "bytes": 999373,
+          "sha256": "f6ffe389f3dae0d550bcbad6227e706815fbd6a34f2303fb37376970a762ae00"
+        },
+        {
+          "path": "revision3/R1/weights/lstm__s42/best.pt",
+          "bytes": 1204173,
+          "sha256": "472160c1d3447073cd7b95fc38e34bbc10b804302d8f824e199c6070fe2a52c8"
+        },
+        {
+          "path": "revision3/R1/weights/lstm__s43/best.pt",
+          "bytes": 1204173,
+          "sha256": "0cbdd8f3dae651fe94f7bd7c631b81ce909392ff0d53cbd3e3815008e6f301d9"
+        },
+        {
+          "path": "revision3/R1/weights/lstm__s44/best.pt",
+          "bytes": 1204173,
+          "sha256": "7b6b0d20f84522fc5f763456d3c0080aaaa627bc507d3163dac449d54c80ae78"
+        },
+        {
+          "path": "revision3/R1/weights/tcn__s42/best.pt",
+          "bytes": 2725400,
+          "sha256": "70390a99b460223c54c633ab05c7c78c7a020169e1d05985f22349b297dddce9"
+        },
+        {
+          "path": "revision3/R1/weights/tcn__s43/best.pt",
+          "bytes": 2725400,
+          "sha256": "886e42aaded613f5fc11c27cf1d9bad7025692e3b59cfb21e5208695664e79b8"
+        },
+        {
+          "path": "revision3/R1/weights/tcn__s44/best.pt",
+          "bytes": 2725400,
+          "sha256": "f7da89d88911827544a80f8c721b013ebb6da288edbff95f94a840ecedcfdcdd"
+        },
+        {
+          "path": "revision3/R2/weights/gru__s42/best.pt",
+          "bytes": 999373,
+          "sha256": "41ba795eebad09b8578476b1f26d108747e9c0ff32e52ce78d27509ffd9938c6"
+        },
+        {
+          "path": "revision3/R2/weights/gru__s43/best.pt",
+          "bytes": 999373,
+          "sha256": "ce4a4176e48652e0f7fed13c91020d102680dd837b4f59afc3599b43b8561cb1"
+        },
+        {
+          "path": "revision3/R2/weights/gru__s44/best.pt",
+          "bytes": 999373,
+          "sha256": "651ff7de29b930b64ffd6ae5757a92fea6f36d11d12b6ecd734823a9da8a0ca6"
+        },
+        {
+          "path": "revision3/R2/weights/itrans__s42/best.pt",
+          "bytes": 3140349,
+          "sha256": "0d1742cbf4a5ddbd06f308a1a570b056aef385a67f9fc555d8bd9384d2178697"
+        },
+        {
+          "path": "revision3/R2/weights/itrans__s43/best.pt",
+          "bytes": 3140349,
+          "sha256": "eb88a72c00abcfab226c01f5add63f20d0799efec5b46bc4939de05ce9e0d1ce"
+        },
+        {
+          "path": "revision3/R2/weights/itrans__s44/best.pt",
+          "bytes": 3140349,
+          "sha256": "6b42b54eabcb818cf30e56ad041da065b940790467b18989c9e8ad24815f9aac"
+        },
+        {
+          "path": "revision3/R2/weights/tcn__s42/best.pt",
+          "bytes": 2725400,
+          "sha256": "07773137f24844514108493b8aacc3acefbfdb8c690fdd2cd49709621db9f8f7"
+        },
+        {
+          "path": "revision3/R2/weights/tcn__s43/best.pt",
+          "bytes": 2725400,
+          "sha256": "cb31ab369f94778dfacc6d2ef74bd67bdbddeeda6c2d4542d017935032e1e325"
+        },
+        {
+          "path": "revision3/R2/weights/tcn__s44/best.pt",
+          "bytes": 2725400,
+          "sha256": "bda99ab17e6e3c07f1d710fb7cf0b7320f2cda05065b51187efd49b0cb243609"
+        },
+        {
+          "path": "revision3/R3/weights/bilstm__s42/best.pt",
+          "bytes": 2613965,
+          "sha256": "0845c0d77354ab9c9602180b2eeb62cb0e8bee8e97789ae1069ac484b6889b57"
+        },
+        {
+          "path": "revision3/R3/weights/bilstm__s43/best.pt",
+          "bytes": 2613965,
+          "sha256": "3116cc898ea0c036ef554ab4f5fc2f1b7dedb7b3e6c4bd92ad482517c768dea4"
+        },
+        {
+          "path": "revision3/R3/weights/bilstm__s44/best.pt",
+          "bytes": 2613965,
+          "sha256": "f948b64ed94e17f32d2ca91305d5df85ca5a72b00f4b505288c425ff7eb389ac"
+        },
+        {
+          "path": "revision3/R3/weights/dlinear__s42/best.pt",
+          "bytes": 341321,
+          "sha256": "ace21ed5e560adb34af33298586ac40063c20020b7f7ade7dcd9a39adc837019"
+        },
+        {
+          "path": "revision3/R3/weights/dlinear__s43/best.pt",
+          "bytes": 341321,
+          "sha256": "d9e3c0586d48c8590a15b3b01c857d68bed80a8a4d0ad0897daf355d7605bb44"
+        },
+        {
+          "path": "revision3/R3/weights/dlinear__s44/best.pt",
+          "bytes": 341321,
+          "sha256": "09402dbfb8a113df5c0211711d9aa7b6503fa204b8f904634c36702062257f68"
+        },
+        {
+          "path": "revision3/R3/weights/lstm__s42/best.pt",
+          "bytes": 1204173,
+          "sha256": "1d893c759dac7aec975fb2a284f408f0157f7044add9508a72990374ff96a14a"
+        },
+        {
+          "path": "revision3/R3/weights/lstm__s43/best.pt",
+          "bytes": 1204173,
+          "sha256": "40874dd5c4bad92cca7acb6e0988ca544ea6f7fb85159d0a91cc5644c0b80277"
+        },
+        {
+          "path": "revision3/R3/weights/lstm__s44/best.pt",
+          "bytes": 1204173,
+          "sha256": "b15165faf42fdc8f6313270d0e2dc38f6a316a3aff405abdadd4af5f9a8df993"
+        },
+        {
+          "path": "revision3/R3/weights/patchtst__s42/best.pt",
+          "bytes": 32951863,
+          "sha256": "7be4e5dbe91d92fb611e1ebf512ec6f1f18e871f6a564add97a2c422f344d273"
+        },
+        {
+          "path": "revision3/R3/weights/patchtst__s43/best.pt",
+          "bytes": 32951863,
+          "sha256": "3ff40b9e2943ecb31c940d76914e46a59054e50d99b5f825a34b76311880a159"
+        },
+        {
+          "path": "revision3/R3/weights/patchtst__s44/best.pt",
+          "bytes": 32951863,
+          "sha256": "86ea88f455d8b8e83315ec1d6245abd50210fedafd3cd8fe7f2b5018ec03f311"
+        },
+        {
+          "path": "revision3/R4/prefix16/bilstm__s42/best.pt",
+          "bytes": 2613965,
+          "sha256": "0845c0d77354ab9c9602180b2eeb62cb0e8bee8e97789ae1069ac484b6889b57"
+        },
+        {
+          "path": "revision3/R4/prefix16/bilstm__s43/best.pt",
+          "bytes": 2613965,
+          "sha256": "3116cc898ea0c036ef554ab4f5fc2f1b7dedb7b3e6c4bd92ad482517c768dea4"
+        },
+        {
+          "path": "revision3/R4/prefix16/bilstm__s44/best.pt",
+          "bytes": 2613965,
+          "sha256": "f948b64ed94e17f32d2ca91305d5df85ca5a72b00f4b505288c425ff7eb389ac"
+        },
+        {
+          "path": "revision3/R4/prefix16/gru__s42/best.pt",
+          "bytes": 999373,
+          "sha256": "41ba795eebad09b8578476b1f26d108747e9c0ff32e52ce78d27509ffd9938c6"
+        },
+        {
+          "path": "revision3/R4/prefix16/gru__s43/best.pt",
+          "bytes": 999373,
+          "sha256": "ce4a4176e48652e0f7fed13c91020d102680dd837b4f59afc3599b43b8561cb1"
+        },
+        {
+          "path": "revision3/R4/prefix16/gru__s44/best.pt",
+          "bytes": 999373,
+          "sha256": "651ff7de29b930b64ffd6ae5757a92fea6f36d11d12b6ecd734823a9da8a0ca6"
+        },
+        {
+          "path": "revision3/R4/prefix16/lstm__s42/best.pt",
+          "bytes": 1204173,
+          "sha256": "1d893c759dac7aec975fb2a284f408f0157f7044add9508a72990374ff96a14a"
+        },
+        {
+          "path": "revision3/R4/prefix16/lstm__s43/best.pt",
+          "bytes": 1204173,
+          "sha256": "40874dd5c4bad92cca7acb6e0988ca544ea6f7fb85159d0a91cc5644c0b80277"
+        },
+        {
+          "path": "revision3/R4/prefix16/lstm__s44/best.pt",
+          "bytes": 1204173,
+          "sha256": "b15165faf42fdc8f6313270d0e2dc38f6a316a3aff405abdadd4af5f9a8df993"
+        },
+        {
+          "path": "revision3/R4/prefix16/tcn__s42/best.pt",
+          "bytes": 2725400,
+          "sha256": "7d78ff2fb1659578c00b984e055cebdbfe6de11014afdce4d738e0f04ad5e7fe"
+        },
+        {
+          "path": "revision3/R4/prefix16/tcn__s43/best.pt",
+          "bytes": 2725400,
+          "sha256": "91fe85800c2aa2077a377321e9fd3f68e106f2a2b923810e81c11077988e09aa"
+        },
+        {
+          "path": "revision3/R4/prefix16/tcn__s44/best.pt",
+          "bytes": 2725400,
+          "sha256": "e56d0b8a495b75064acdebd20743de324432b95de21e53ac364bfbfc27be3634"
+        },
+        {
+          "path": "revision3/R4/weights/bilstm__s42/best.pt",
+          "bytes": 2613965,
+          "sha256": "2d12224f3261d011e3b8957993caf25d3cf40bca1f198a450e464dcfcb0e34ac"
+        },
+        {
+          "path": "revision3/R4/weights/bilstm__s43/best.pt",
+          "bytes": 2613965,
+          "sha256": "149ba7862cb5439272bf886bcc10f26023fca892ce055ce2f12cc9374f16d1f8"
+        },
+        {
+          "path": "revision3/R4/weights/bilstm__s44/best.pt",
+          "bytes": 2613965,
+          "sha256": "204bcdad4d02ed08a8c6d00a0f5d1beb49ae1ffc1db7f17a1d19d43593b31e9f"
+        },
+        {
+          "path": "revision3/R4/weights/dlinear__s42/best.pt",
+          "bytes": 341321,
+          "sha256": "6a0c0d706aa0c99ca885ceea7fd474c106adebfe70e94ee2c82072c95bf1f39c"
+        },
+        {
+          "path": "revision3/R4/weights/dlinear__s43/best.pt",
+          "bytes": 341321,
+          "sha256": "d9e3c0586d48c8590a15b3b01c857d68bed80a8a4d0ad0897daf355d7605bb44"
+        },
+        {
+          "path": "revision3/R4/weights/dlinear__s44/best.pt",
+          "bytes": 341321,
+          "sha256": "417252d676186cb8ea499e743cdc0634e7db7efabc195916cf8b540b26797347"
+        },
+        {
+          "path": "revision3/R4/weights/gru__s42/best.pt",
+          "bytes": 999373,
+          "sha256": "2e4c6a611468f72ef417a627059d98c5a00563c09821c60568215e3b985ee1ee"
+        },
+        {
+          "path": "revision3/R4/weights/gru__s43/best.pt",
+          "bytes": 999373,
+          "sha256": "ce4a4176e48652e0f7fed13c91020d102680dd837b4f59afc3599b43b8561cb1"
+        },
+        {
+          "path": "revision3/R4/weights/gru__s44/best.pt",
+          "bytes": 999373,
+          "sha256": "88b60742d823134f2b164f52d22415dcafb354bb4e643b697a6673f0d62fb663"
+        },
+        {
+          "path": "revision3/R4/weights/itrans__s42/best.pt",
+          "bytes": 3140349,
+          "sha256": "b4398074881faa03def34219243f134a1847cf227cfcc523054eaa5b5193d193"
+        },
+        {
+          "path": "revision3/R4/weights/itrans__s43/best.pt",
+          "bytes": 3140349,
+          "sha256": "1eee27288f4d6718d4cdfd9dfb6e71855de5cfcef882b5cd7ba8061b9f03ee13"
+        },
+        {
+          "path": "revision3/R4/weights/itrans__s44/best.pt",
+          "bytes": 3140349,
+          "sha256": "6b42b54eabcb818cf30e56ad041da065b940790467b18989c9e8ad24815f9aac"
+        },
+        {
+          "path": "revision3/R4/weights/lstm__s42/best.pt",
+          "bytes": 1204173,
+          "sha256": "eb28bd0707f6841c3f79aea8d74b8c3b5f549ce503c04fdef0e3abb8def8ed60"
+        },
+        {
+          "path": "revision3/R4/weights/lstm__s43/best.pt",
+          "bytes": 1204173,
+          "sha256": "2523296f5dcef1147dfe5b25ebb4beaa3d8ac732771496fc07971e8d95d4f2c2"
+        },
+        {
+          "path": "revision3/R4/weights/lstm__s44/best.pt",
+          "bytes": 1204173,
+          "sha256": "a80a0f90680726df2d7ebd1908150c56cab46262e28fd849b00926eb0bd6dd60"
+        },
+        {
+          "path": "revision3/R4/weights/patchtst__s42/best.pt",
+          "bytes": 32951863,
+          "sha256": "6a81c4ead8b6a45a286b01ea174e03bfe8a1c82a43d6e835dfa7b4920b448306"
+        },
+        {
+          "path": "revision3/R4/weights/patchtst__s43/best.pt",
+          "bytes": 32951863,
+          "sha256": "4c1787cb715b0c648ee6e5e06c762f09345533c7c0fc47680b2089262fe5b804"
+        },
+        {
+          "path": "revision3/R4/weights/patchtst__s44/best.pt",
+          "bytes": 32951863,
+          "sha256": "9f450ffa92bc2e2dfae45eddab9f34b1621544d30dfc6ad0749c1ea4844ac7cf"
+        },
+        {
+          "path": "revision3/R4/weights/tcn__s42/best.pt",
+          "bytes": 2725400,
+          "sha256": "146d726da0d2bdc6ed498302777afbc5792ef473d2c48f8d7fd8a434ce166828"
+        },
+        {
+          "path": "revision3/R4/weights/tcn__s43/best.pt",
+          "bytes": 2725400,
+          "sha256": "a60777b4587a576c2a758a5be479c64bace8739455eb27afa0e9c4107b648fc7"
+        },
+        {
+          "path": "revision3/R4/weights/tcn__s44/best.pt",
+          "bytes": 2725400,
+          "sha256": "13b3c44cf3750c1cdebea497f0da9cc03a3ac9159f0eee46f5a5001098768f79"
+        }
+      ]
     }
   ]
 }

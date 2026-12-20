@@ -1,0 +1,10 @@
+Lead time,Persistence-residual architecture,Circular MAE across three seeds,Proposed minus baseline [95% CI]
+1 h,DLinear,0.975,"−0.280 [−0.301, −0.261]"
+1 h,iTransformer,0.963,"−0.268 [−0.281, −0.256]"
+1 h,PatchTST,1.109,"−0.414 [−0.449, −0.381]"
+3 h,DLinear,2.615,"−0.288 [−0.320, −0.258]"
+3 h,iTransformer,2.581,"−0.254 [−0.275, −0.233]"
+3 h,PatchTST,3.134,"−0.807 [−0.885, −0.733]"
+6 h,DLinear,4.836,"−0.398 [−0.439, −0.358]"
+6 h,iTransformer,4.830,"−0.392 [−0.422, −0.361]"
+6 h,PatchTST,5.781,"−1.343 [−1.482, −1.214]"

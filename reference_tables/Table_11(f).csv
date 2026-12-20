@@ -1,3 +1,7 @@
 Direction used for matching,M0,ERA5 at target time,Proposed at 1 h,Proposed at 6 h,Proposed at 24 h
-Instrument mean direction,41.17,12.91,12.70,15.54,25.62
-Instrument spectral peak direction,42.02,13.76,13.54,16.39,26.47
+Instrument Mean direction,41.17,12.91,12.70,15.54,25.62
+Instrument Peak direction,42.02,13.76,13.54,16.39,26.47
+Mean direction (assuming magnetic north),39.39,11.13,10.91,13.76,23.84
+Mean direction (leave one window out),24.10–78.55,11.81–13.71,11.49–13.46,13.16–18.99,20.81–33.31
+Peak direction (assuming magnetic north),40.23,12.10,11.87,14.62,24.69
+Peak direction (leave one window out),22.03–84.76,9.74–19.25,9.42–19.31,11.09–25.19,18.74–39.52

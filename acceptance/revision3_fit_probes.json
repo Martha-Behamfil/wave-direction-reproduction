@@ -1,0 +1,167 @@
+{
+  "scope": "Two training batches and a validation subset per smoke test. Evaluation uses the first and last eligible issue for each scored lead.",
+  "training": [
+    {
+      "arch": "gru",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cuda",
+      "native_rnn": true,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    },
+    {
+      "arch": "gru",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cpu",
+      "native_rnn": false,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    },
+    {
+      "arch": "itrans",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cpu",
+      "native_rnn": false,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    },
+    {
+      "arch": "tcn",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cpu",
+      "native_rnn": false,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    },
+    {
+      "arch": "patchtst",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cpu",
+      "native_rnn": false,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    },
+    {
+      "arch": "dlinear",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cpu",
+      "native_rnn": false,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    },
+    {
+      "arch": "bilstm",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cpu",
+      "native_rnn": false,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    },
+    {
+      "arch": "lstm",
+      "seed": 42,
+      "protocol": "early",
+      "device": "cpu",
+      "native_rnn": false,
+      "smoke": true,
+      "exit_code": 0,
+      "reload": true
+    }
+  ],
+  "archived_gru": {
+    "scope": "first and last issues only",
+    "model": {
+      "arch": "gru",
+      "seed": 42,
+      "protocol": "early",
+      "checkpoint_sha256": "2e4c6a611468f72ef417a627059d98c5a00563c09821c60568215e3b985ee1ee",
+      "source": "revision3/R4/weights/gru__s42/best.pt",
+      "smoke": false,
+      "native_rnn": false
+    },
+    "device": "cpu",
+    "native_rnn": false,
+    "torch": "2.11.0+cu128",
+    "numpy": "2.1.3",
+    "feature_path": "on demand",
+    "units": "degrees",
+    "leads": {
+      "1": {
+        "issues": 2,
+        "pairs": 1126,
+        "mae_deg": 0.6458845130046429,
+        "archived_mae_deg": 0.6458697145016541,
+        "mae_change_deg": 1.4798502988799811e-05,
+        "max_issue_mae_change_deg": 1.9459086340593883e-05
+      },
+      "3": {
+        "issues": 2,
+        "pairs": 1126,
+        "mae_deg": 1.587919172868614,
+        "archived_mae_deg": 1.58791148183299,
+        "mae_change_deg": 7.691035623924591e-06,
+        "max_issue_mae_change_deg": 3.318285878265518e-05
+      },
+      "6": {
+        "issues": 2,
+        "pairs": 1126,
+        "mae_deg": 2.8720425348050007,
+        "archived_mae_deg": 2.872073626805409,
+        "mae_change_deg": -3.1092000408072806e-05,
+        "max_issue_mae_change_deg": 4.561511350628887e-05
+      }
+    },
+    "elapsed_seconds": 43.0
+  },
+  "smoke_gru": {
+    "scope": "first and last issues only",
+    "model": {
+      "arch": "gru",
+      "seed": 42,
+      "protocol": "early",
+      "selected_step": 2,
+      "checkpoint_sha256": "64313f6a7aee213decb470b7215330d73cb7befb701875e5443f84d2204230cc",
+      "source": "fresh fit",
+      "smoke": true,
+      "native_rnn": false
+    },
+    "device": "cpu",
+    "native_rnn": false,
+    "torch": "2.11.0+cu128",
+    "numpy": "2.1.3",
+    "feature_path": "on demand",
+    "units": "degrees",
+    "leads": {
+      "1": {
+        "issues": 2,
+        "pairs": 1126,
+        "mae_deg": 79.3874353408907
+      },
+      "3": {
+        "issues": 2,
+        "pairs": 1126,
+        "mae_deg": 22.33437010463588
+      },
+      "6": {
+        "issues": 2,
+        "pairs": 1126,
+        "mae_deg": 96.74478239501609
+      }
+    },
+    "elapsed_seconds": 37.28
+  }
+}

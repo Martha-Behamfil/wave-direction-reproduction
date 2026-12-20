@@ -9,3 +9,6 @@ local_inputs/
 release-assets/
 *.part
 .DS_Store
+
+revision3/**/best.pt
+scs_work/
