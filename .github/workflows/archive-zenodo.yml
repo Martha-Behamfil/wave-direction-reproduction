@@ -1,0 +1,247 @@
+name: Zenodo transfer v3.0.0
+"on":
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "One South China Sea file, all missing files, or verification only"
+        required: true
+        type: choice
+        default: test-one
+        options: [test-one, finish-all, verify-only]
+      draft_id:
+        description: "Numeric Zenodo draft ID (digits after zenodo.)"
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: zenodo-v3-transfer
+  cancel-in-progress: false
+
+jobs:
+  transfer:
+    if: github.repository == 'Martha-Behamfil/wave-direction-reproduction' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - name: Verify draft and transfer missing v3.0.0 assets
+        shell: bash
+        env:
+          ZENODO_TOKEN: ${{ secrets.ZENODO_UPLOAD_TOKEN }}
+          DRAFT: ${{ inputs.draft_id }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          python3 -I -u - <<'PY'
+          """Manual transfer. No checkout, untrusted code, publication or deletion."""
+          import hashlib, http.client, json, os, re, tempfile, time
+          import urllib.request as req
+          from urllib.error import HTTPError
+          from pathlib import Path
+
+          MODE = os.environ["MODE"]
+          DRAFT = os.environ["DRAFT"].strip()
+          TOKEN = os.environ.pop("ZENODO_TOKEN", "").strip()
+          if not TOKEN or not re.fullmatch(r"[A-Za-z0-9._~+/=-]+", TOKEN):
+              raise SystemExit("Set the repository Actions secret ZENODO_UPLOAD_TOKEN first.")
+          if MODE not in ("test-one", "finish-all", "verify-only"):
+              raise SystemExit("Unknown mode.")
+          if hashlib.sha256(DRAFT.encode()).hexdigest() != "7c8e6378fd70e2e00e157e0d2bd8151423462cfd2e6a7586ad665e392a1aa832":
+              raise SystemExit("Wrong draft ID. No transfer started.")
+          API = "https://zenodo.org/api/deposit/depositions/" + DRAFT
+          SOURCE = "https://github.com/Martha-Behamfil/wave-direction-reproduction/releases/download/v3.0.0/"
+          UA = "WaveArchive/3.0 (+https://github.com/Martha-Behamfil/wave-direction-reproduction)"
+          # name: (bytes, MD5 for Zenodo, SHA-256 for GitHub downloads)
+          MANIFEST = {
+              "era5-south-china-sea-01.zip": (1841819946, "188cf93a4526177fc9166343b13d89da",
+                  "bcda63408fa89f6f6201ee78689f7b2689110cdedb7f2ad8f2c7e4f5aec6bdd7"),
+              "era5-south-china-sea-02.zip": (1842970266, "c9f41f0828cef7d1c0cd3cca8939af37",
+                  "ab222ca66cef73659f40cd43a34e3ecb110dd496b38cb3d911883f9ad69744ff"),
+              "era5-south-china-sea-03.zip": (1842390157, "a0fcd7c25e7fb3428f9c7a79973af081",
+                  "7eb97d9bb9f2a0957836409b46cd9a92cc9a3458ed93bc2cde55f92c84735162"),
+              "era5-south-china-sea-04.zip": (1848092662, "9005546dd022d10564c9c9462eed95bb",
+                  "14aafb2a271fb0a0ce949c370c26d636f62663bec9a63417ea2a946bbbbac8a6"),
+              "era5-south-china-sea-05.zip": (1832049651, "4afe76da21508146d04f3a93b5daad46",
+                  "aa221133937e99fe05782dbaa486a1bd9c268a8d891e0d3c95d1cf5a94c00593"),
+              "era5-us-west-coast.zip": (997184002, "4078c91112c259b15275ce9ed7bfb8a0",
+                  "9bac689d8d49a85ae704d009792b05a80c0839c3d5d96ae141935510cacbd2f1"),
+              "historical-ecmwf-and-frozen-observations.zip": (1319114593, "d5e2da2c12e827c88950af6e411e46f0",
+                  "7d1355420299989c69eab3e4d857b8a8f0183288a176e0996772888ca6ee8d42"),
+              "LICENSE.txt": (553, "f825c935c7f08fb93506cc607d624740",
+                  "d86c5324dc2523882bdc145b60847dd5d9e7014e82993703ca09ec4cd2865028"),
+              "README.pdf": (9094, "cbae679390d25c0c603ff2f21f535dc9",
+                  "dda5f3409d96d8b9d1b1d1832edb5da1c5880e009f4bcc9f388f5d11e93ab9e6"),
+              "revision3-checkpoints.zip": (286628439, "3bebf0f96c60c0de525895819e4b7c1f",
+                  "d55b3c9a02246a7c50ea454386924ab3871cee2168f04a6c6a7a4804be31dec5"),
+              "RIGHTS_AND_ATTRIBUTION.txt": (860, "6c97939f71ef4862cecf012b41410200",
+                  "08d0ecfac5650754ef3bfd20cb99f58243e67e060d689a3caa61857f4c0fe2aa"),
+              "SHA256SUMS.txt": (1209, "52116f471e6d4958dd4f33b6bc456385",
+                  "8e1e32a70f8fe31041f228d5dc447d0a875044abb0445aa73279e9bccbd32d85"),
+              "verified-dl-checkpoints.zip": (816333301, "c1b2569ef27941a3f9f6533e4a946818",
+                  "478fdeb119c534717df46bac58f2df07fd2acf40499d496c11ec7a01b986849b"),
+              "wave-direction-reproduction-v3.0.0.zip": (607690271, "732722ad0042f36d99f7897ead51d552",
+                  "49021f72e8079831d182f627785e0ae4314af6d063e1dc9adb952ed4c5daacf2"),
+          }
+          TARGETS = [f"era5-south-china-sea-{i:02}.zip" for i in range(1, 6)]
+          TARGETS += ["historical-ecmwf-and-frozen-observations.zip", "era5-us-west-coast.zip"]
+          BASE = set(MANIFEST) - set(TARGETS)
+
+          class RefuseRedirect(req.HTTPRedirectHandler):
+              def redirect_request(self, *args):
+                  return None
+
+          class Transient(Exception):
+              pass
+
+          zenodo = req.build_opener(RefuseRedirect)
+
+          def call(url, data=None, length=None):
+              headers = {"User-Agent": UA, "Authorization": "Bearer " + TOKEN, "Accept": "application/json"}
+              if data is not None:
+                  headers.update({"Content-Length": str(length), "Content-Type": "application/octet-stream",
+                                  "If-None-Match": "*"})
+              try:
+                  request = req.Request(url, data=data, headers=headers, method="GET" if data is None else "PUT")
+                  with zenodo.open(request, timeout=60 if data is None else 240) as response:
+                      raw = response.read(4 * 1024 * 1024)
+                      if data is None:
+                          return json.loads(raw)
+              except HTTPError as exc:
+                  if exc.code in (408, 409, 412, 423, 429, 500, 502, 503, 504):
+                      raise Transient("HTTP " + str(exc.code)) from None
+                  raise SystemExit(f"Zenodo HTTP {exc.code}. Check draft access and deposit:write.") from None
+              except (OSError, http.client.HTTPException, ValueError) as exc:
+                  raise Transient(type(getattr(exc, "reason", exc)).__name__) from None
+
+          def parse(doc):
+              meta = doc.get("metadata", {})
+              doi = (meta.get("prereserve_doi") or {}).get("doi") or doc.get("doi") or meta.get("doi")
+              bucket = doc.get("links", {}).get("bucket", "").rstrip("/")
+              if (str(doc.get("id")) != DRAFT or doc.get("submitted") is not False or
+                      doc.get("state") not in ("draft", "unsubmitted", "inprogress") or
+                      doi != "10.5281/zenodo." + DRAFT or meta.get("version") != "3.0.0" or
+                      "wave-direction estimation and forecasting" not in meta.get("title", "").lower() or
+                      not re.fullmatch(r"https://zenodo\.org/api/files/[a-fA-F0-9-]{32,36}", bucket)):
+                  raise SystemExit("Draft identity, version, state or upload destination mismatch.")
+              good, pending = set(), set()
+              for item in doc["files"]:
+                  key = item.get("filename") or item.get("key")
+                  if key not in MANIFEST or key in good or key in pending:
+                      raise SystemExit("Unexpected or duplicate draft file. No overwrite.")
+                  md5 = (item.get("checksum") or "").lower().removeprefix("md5:")
+                  size = item.get("filesize", item.get("size"))
+                  if not size or not md5:
+                      pending.add(key)
+                  elif (int(size), md5) != MANIFEST[key][:2]:
+                      raise SystemExit(f"Size or MD5 mismatch for {key}. Preserving the existing file.")
+                  else:
+                      good.add(key)
+              if not BASE <= good:
+                  raise SystemExit("The seven original verified files must all be present.")
+              return bucket, good, pending
+
+          def snapshot():
+              for attempt in range(10):
+                  try:
+                      return parse(call(API))
+                  except Transient as exc:
+                      wait = 65 if str(exc) == "HTTP 429" else min(90, 4 * 2**attempt)
+                      print(f"Draft lookup failed ({exc}). Waiting {wait}s. No upload attempt consumed.")
+                      time.sleep(wait)
+              raise SystemExit("Draft lookup unavailable. Re-run later to skip verified files.")
+
+          def download(name, path):
+              # Public GitHub download uses a separate opener with no credentials.
+              for i in range(5):
+                  try:
+                      start = time.monotonic()
+                      size, md, sha = 0, hashlib.md5(), hashlib.sha256()
+                      with req.urlopen(req.Request(SOURCE + name, headers={"User-Agent": UA}), timeout=120) as src:
+                          with path.open("wb") as out:
+                              while block := src.read(1024 * 1024):
+                                  out.write(block)
+                                  md.update(block)
+                                  sha.update(block)
+                                  size += len(block)
+                                  if size > MANIFEST[name][0]:
+                                      raise SystemExit("Unexpected file length.")
+                      if size != MANIFEST[name][0]:
+                          raise OSError("Short download")
+                      if (md.hexdigest(), sha.hexdigest()) != MANIFEST[name][1:]:
+                          raise SystemExit("Release checksum mismatch. No upload.")
+                      print(f"{name} downloaded and SHA-256 verified in {time.monotonic()-start:.1f}s.")
+                      return
+                  except (OSError, http.client.HTTPException) as exc:
+                      print("Public download failed:", type(exc).__name__, getattr(exc, "code", ""))
+                      time.sleep(4 * 2**i)
+              raise SystemExit("Release download unavailable. Retry later.")
+
+          def stream(path, total):
+              start = last = time.monotonic()
+              sent = 0
+              with path.open("rb") as source:
+                  while block := source.read(512 * 1024):
+                      yield block
+                      sent += len(block)
+                      now = time.monotonic()
+                      if now - last >= 15 or sent == total:
+                          print(f"Sent {sent/total:.1%} at {sent/1e6/max(0.01,now-start):.2f} MB/s. Awaiting remote verification.")
+                          last = now
+
+          def transfer(name):
+              if name not in TARGETS:
+                  raise SystemExit("Unexpected target.")
+              start = time.monotonic()
+              with tempfile.TemporaryDirectory() as tmp:
+                  path = Path(tmp) / name
+                  for attempt in range(1, 7):
+                      bucket, good, pending = snapshot()
+                      if name in good:
+                          print(f"Verified {name} ({len(good)}/14). Skipping.")
+                          return
+                      if name in pending:
+                          raise SystemExit(f"Pending: {name}. Check the draft. No overwrite.")
+                      if not path.exists():
+                          download(name, path)
+                          bucket, good, pending = snapshot()
+                          if name in good:
+                              return
+                          if name in pending:
+                              raise SystemExit(f"Pending: {name}. No overwrite.")
+                      size = MANIFEST[name][0]
+                      print(f"Uploading {name}, attempt {attempt}/6")
+                      try:
+                          call(bucket + "/" + name, stream(path, size), size)
+                      except Transient as exc:
+                          print("Upload response:", exc)
+                          time.sleep(65 if str(exc) == "HTTP 429" else 5)
+                      for wait in (1, 6, 18, 40):
+                          time.sleep(wait)
+                          _, good, pending = snapshot()
+                          if name in good:
+                              print(f"Size and MD5 verified: {name}, {len(good)}/14. Total {time.monotonic()-start:.1f}s.")
+                              return
+                  raise SystemExit("Transfer not confirmed. Re-run to skip verified files.")
+
+          def main():
+              _, good, pending = snapshot()
+              print(f"Initial: {len(good)}/14 verified. Mode: {MODE}.")
+              if MODE == "test-one":
+                  transfer(TARGETS[0])
+              if MODE == "finish-all":
+                  for name in TARGETS:
+                      transfer(name)
+              _, good, pending = snapshot()
+              print(f"Verified {len(good)}/14. Missing or incomplete:", sorted(set(MANIFEST)-good))
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print(f"### Zenodo draft · {len(good)}/14 files verified", file=summary)
+                  for name in MANIFEST:
+                      state = "Verified" if name in good else "Pending" if name in pending else "Missing"
+                      print(f"- {state} · {name}", file=summary)
+                  print("\nDraft only. No publication or deletion.", file=summary)
+              if MODE != "test-one" and len(good) != 14:
+                  raise SystemExit("Incomplete draft.")
+              if MODE == "test-one" and TARGETS[0] not in good:
+                  raise SystemExit("Trial file not confirmed.")
+
+          main()
+          PY
